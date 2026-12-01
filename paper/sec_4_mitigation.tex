@@ -14,7 +14,7 @@ We evaluate all three progressively while monitoring misconception guards (\text
 \subsection{Tier 1: Prompting Permission to Approve}
 \label{sec:tier1}
 
-In Study~1C peer review, \textbf{Permissive-Pass Calibration} (\texttt{C2}; verbatim prompt in Appendix~\ref{sec:app_study1c}) pairs calibrated score bands with explicit permission to leave the weakness list empty when prior concerns are resolved.
+In Study~1C peer review, permissive-pass system calibration (\texttt{C2}; verbatim prompt in Appendix~\ref{sec:app_study1c}) pairs calibrated score bands with explicit permission to leave the weakness list empty when prior concerns are resolved.
 Without touching model weights, \texttt{C2} cuts additional weaknesses by \textbf{81.3\%} (600 $\to$ 112; $8.00\to 1.49$ per review), raises revised-paper acceptance from \textbf{18.7\% to 82.7\%} (mean score $6.03\to 7.55$, paper-clustered $p=6.5\times 10^{-4}$), widens score discrimination (\texttt{V2$-$V0}: $4.66\to 5.76$), and preserves \textbf{100\%} rejection of fatally flawed \texttt{V0} controls (Figure~\ref{fig:remedies}a).
 Yet Tier~1 has sharp boundaries: it does not transfer when placed in the author's text (\texttt{C3} lowers scores on 5/5 models), and additional weaknesses still appear on 41.3\% of reviews (\texttt{claude-opus-5.5}: 86.7\%; \texttt{gpt-6.2-sol}: 66.7\%).
 
@@ -78,5 +78,5 @@ If standard DPO's unnormalized log-probability sum amplifies length-correlated c
 Building on length-regularized preference optimization \citep{park2024disentangling,lu2024sampo}, we use a controlled diagnostic rather than proposing a new trainer: on \textbf{66 strictly disjoint preference pairs} (36 clean closures, 20 controlled pairs, 10 prompt-specific factual \texttt{R5} rebuttals; zero prompt/artifact overlap with 111 unseen EN eval items; exact objective in Appendix~\ref{sec:app_tier3}), we compare \textbf{standard unnormalized DPO} ($\beta_{\text{DPO}}=0.10$) against \textbf{pure length-normalized DPO} ($\beta_{\text{DPO}}=0.25$, no auxiliary NLL) on \texttt{OLMo-2-0425-1B-DPO} (Figure~\ref{fig:remedies}c).
 
 The divergence is stark.
-Standard unnormalized DPO leaves \texttt{R3\_Std} nitpicking stuck at 9/13 (69.2\%) at Epoch~2 and actively \emph{worsens} it to \textbf{11/13 (84.6\%}, bullets 3.85, \texttt{R5} 9/10) by Epoch~5---even though every clean pair favored concise closure!
+Standard unnormalized DPO leaves \texttt{R3\_Std} nitpicking stuck at 9/13 (69.2\%) at Epoch~2 and actively \emph{worsens} it to \textbf{11/13 (84.6\%}, bullets 3.85, \texttt{R5} 9/10) by Epoch~5, even though every clean training pair favored concise closure.
 By contrast, pure length-normalized DPO cuts unseen \texttt{R3\_Std} nitpicking to \textbf{3/13 (23.1\%}---down 66.7\% vs.\ baseline and 72.7\% vs.\ Epoch-5 standard DPO), drops bullets 69\% ($3.23\to 1.00$), restores \texttt{R3\_Perm} obedience ($76.9\%\to 7.7\%$), and keeps \textbf{10/10} \texttt{R5} correction-cue hits (noting normalization and $\beta_{\text{DPO}}$ vary jointly).

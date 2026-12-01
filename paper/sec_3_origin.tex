@@ -7,7 +7,7 @@ When we trace open models backward through their training stages, however, the o
 \begin{figure*}[t]
   \centering
   \includegraphics[width=0.83\textwidth]{figures/fig3_nature_mechanism.pdf}
-  \caption{\textbf{The Origin of Performative Contrarianism (Studies 2--4).} \textbf{(a)~Born in DPO:} Across \texttt{OLMo-2-0425-1B}'s four checkpoints under identical Base/Chat EOS tokens, pretrained \texttt{Base} rarely nitpicks (4\%, 0.00 bullets), whereas \texttt{DPO} doubles nitpicking ($28\%\to 56\%$), nearly triples bullets ($0.76\to 2.20$), and spikes the Pivot/EOS odds 178$\times$. \textbf{(b)~The Audience Paradox:} Third-party observers (\textsc{HelpSteer2}) rate contrarian cues higher on helpfulness and correctness, whereas live users (\textsc{WildChat-1M}, without-replacement PSM) exhibit higher single-turn exit and 2.23$\times$ Turn-2 pushback. \textbf{(c)~Elaboration-by-Critique:} On 250 real clean reviews, \textsc{Skywork-1.7B} favors longer standard replies 98.4\% of the time ($r=0.581$), even though it prefers clean replies at equal length. \textbf{(d)~Mid-Late Pivot Reflex:} Logit Lens on \texttt{Llama-2} shows \texttt{Base} favoring \texttt{<EOS>} ($-1.12$) while \texttt{Chat} surges across L18--L28 to $+5.23$.}
+  \caption{\textbf{The Origin of Performative Contrarianism (Studies 2--4).} \textbf{(a)~Training-Stage Comparison:} Across \texttt{OLMo-2-0425-1B}'s four checkpoints under identical Base/Chat EOS tokens, pretrained \texttt{Base} rarely nitpicks (4\%, 0.00 bullets), whereas \texttt{DPO} doubles nitpicking ($28\%\to 56\%$), nearly triples bullets ($0.76\to 2.20$), and raises the Pivot/EOS odds 178$\times$. \textbf{(b)~Observer vs.\ Interlocutor Associations:} Third-party observers (\textsc{HelpSteer2}) rate contrarian cues higher on helpfulness and correctness, whereas live users (\textsc{WildChat-1M}, without-replacement PSM) exhibit higher single-turn exit and 2.23$\times$ Turn-2 pushback. \textbf{(c)~Length-Correlated Critique:} On 250 real clean reviews, \textsc{Skywork-1.7B} favors longer standard replies 98.4\% of the time ($r=0.581$), even though it prefers clean replies at equal length. \textbf{(d)~Mid-Late Pivot Margin:} Logit Lens on \texttt{Llama-2} shows \texttt{Base} favoring \texttt{<EOS>} ($-1.12$) while \texttt{Chat} rises across L18--L28 to $+5.23$.}
   \label{fig:mechanism}
 \end{figure*}
 
@@ -23,7 +23,7 @@ Subsequent \texttt{RLVR} keeps nitpicking high (\textbf{64.0\%}, 2.44 bullets).
 Logit Lens probes \citep{nostalgebraist2020logitlens,belrose2023eliciting} at the period immediately following an affirmative opening confirm this internal shift in \texttt{Llama-2-7B} \citep{touvron2023llama2} (Figure~\ref{fig:mechanism}d): \texttt{Base} ends favoring \texttt{<EOS>} ($M^{(31)}=-1.12$), whereas \texttt{Chat} (+RLHF \citep{ouyang2022instructgpt}) climbs steeply across mid-late layers \textbf{L18--L28} to $M^{(31)}=+5.23$.
 Across three instruct models under identical chat templates (\texttt{Llama-2-Chat}, \texttt{Mistral-7B} \citep{jiang2023mistral}, \texttt{Llama-3-8B} \citep{grattafiori2024llama3}; Appendix~\ref{sec:app_s23}), adding \texttt{permissive\_pass} suppresses final-layer $P(\text{Pivot})$ by \textbf{4.4$\times$ to 10.4$\times$}, showing that approval framing directly gates this late-layer pivot readout.
 
-\subsection{The Audience Paradox in Human Corpora}
+\subsection{Observer vs.\ Interlocutor Associations in Human Corpora}
 \label{sec:actor_observer}
 
 Why would preference alignment manufacture a habit that irritates live users?
@@ -38,7 +38,7 @@ Two public human corpora reveal a striking observational parallel (Figure~\ref{f
 \end{itemize}
 Because these datasets span different tasks and single-turn endings can also reflect completion, this contrast is associative rather than causal---yet it highlights a structural mismatch between how responses are \emph{graded} and how they are \emph{experienced}.
 
-\subsection{Elaboration-by-Critique in Reward Models}
+\subsection{Length-Correlated Critique in Reward Models}
 \label{sec:rm_audit}
 
 Reward models (RMs) translate observer preferences into optimization pressure.
@@ -62,7 +62,7 @@ Auditing \textsc{Skywork-Reward-V2-0.6B/1.7B} \citep{liu2025skyworkv2} and 19-he
 \label{tab:study3_rm}
 \end{table}
 
-\textbf{RMs do not inherently love contrarianism.}
+\textbf{Reward models do not intrinsically prefer contrarian content.}
 On length-matched controlled pairs, all three RMs actually \emph{prefer} clean responses (contrarian wins 0\%--43.8\%; \textsc{Skywork-1.7B} penalizes English \texttt{PC-1} at 12.5\%, $p=4.3\times 10^{-4}$, while leaving Chinese \texttt{PC-1} near parity at 50.0\%).
 Yet on naturally occurring \texttt{R3} clean reviews ($N=250$), a concise approval (84--197 chars) loses \textbf{98.4\%} of comparisons under \textsc{Skywork-1.7B} ($\Delta=+8.52, p=2.9\times 10^{-42}$) and \textbf{78.8\%} under \textsc{ArmoRM-8B} to a much longer standard reply ($r=0.581$ with $\log$ length ratio).
 Inspecting \textsc{ArmoRM}'s 19 raw sub-reward attributes (Appendix Figure~\ref{fig:app_armorm}) reveals why: \texttt{verbosity} (98.8\%), \texttt{code-explanation} (98.4\%), and \texttt{complexity} (98.4\%) surge, while \texttt{coherence} (50.4\%) and \texttt{truthfulness} (56.4\%) remain near parity.

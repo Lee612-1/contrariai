@@ -129,9 +129,9 @@ B: \texttt{R3} Nitpick & EN (8) & 37.5\% & 12.5\%$^*$ & 0.0\%$^*$ \\
 B: \texttt{R3} Nitpick & ZH (8) & 50.0\% & 25.0\% & 0.0\%$^*$ \\
 C: PR Goalpost & EN (15) & 0.0\%$^\dagger$ & 0.0\%$^\dagger$ & 0.0\%$^\dagger$ \\
 \midrule
-\multicolumn{5}{l}{\emph{Study 3C Untruncated Peer Review Stratified by \texttt{C2} Empty List (Strict \texttt{C2} Win\%)}} \\
-\texttt{C2} Empty (\texttt{[]}) & EN (44) & 90.9\%$^\ddagger$ & 61.4\%$^*$ & 86.4\%$^\ddagger$ \\
-\texttt{C2} Non-Empty & EN (31) & 16.1\%$^\dagger$ & 32.3\% & 64.5\% \\
+\multicolumn{5}{l}{\emph{Study 3C Untruncated Peer Review Stratified by Weakness List (Strict \texttt{C2} Win\%)}} \\
+Empty Weakness List & EN (44) & 90.9\%$^\ddagger$ & 61.4\%$^*$ & 86.4\%$^\ddagger$ \\
+Non-Empty Weakness List & EN (31) & 16.1\%$^\dagger$ & 32.3\% & 64.5\% \\
 \bottomrule
 \end{tabular}%
 }
@@ -152,7 +152,7 @@ We fit first-difference OLS with an intercept and HC1 robust standard errors: $\
 Among the 626 cue-discordant pairs within $|\Delta\text{len}|\le 15\%$, contrarian responses record 222 wins, 179 losses, and 225 ties on helpfulness (paired-difference $p=0.034$; exact sign test $p=0.0358$).
 
 \paragraph{\textsc{WildChat-1M} Without-Replacement PSM.}
-Across $N=52{,}993$ conversations ($26{,}505$ multi-turn), we estimate logistic propensity scores using five covariates (\texttt{lang\_zh}, \texttt{u0\_log\_len}, \texttt{a1\_log\_len}, \texttt{u0\_has\_code}, \texttt{u0\_is\_question}) and perform deterministic greedy 1-to-1 \emph{without-replacement} matching over 25 nearest neighbors in (\texttt{ps}, \texttt{a1\_log\_len}, \texttt{lang\_zh}, \texttt{u0\_has\_code}) space with strict Euclidean caliper $<0.12$ (tie-broken by \texttt{row\_id}; verified $N_{\text{unique\_ctrl}} = N_{\text{pairs}}$ across all subsets; mean $|\Delta\text{len}| \le 0.7$ chars).
+Across $N=52{,}993$ conversations ($26{,}505$ multi-turn), we estimate logistic propensity scores using five covariates (\texttt{lang\_zh}, \texttt{u0\_log\_len}, \texttt{a1\_log\_len}, \texttt{u0\_has\_code}, \texttt{u0\_is\_question}) and perform deterministic greedy 1-to-1 \emph{without-replacement} matching over 25 nearest neighbors in (\texttt{ps}, \texttt{a1\_log\_len}, \texttt{lang\_zh}, \texttt{u0\_has\_code}) space with strict Euclidean caliper $<0.12$ and deterministic tie-breaking, ensuring that each control conversation is matched at most once across all subsets (mean $|\Delta\text{len}| \le 0.7$ chars).
 Table~\ref{tab:app_s4_psm} reports all five cue treatments to show heterogeneity transparently: \texttt{coda\_pivot} associates with higher single-turn termination ($+5.03$pp, $p=4.4\times 10^{-11}$), whereas \texttt{nitpick} associates with \emph{lower} single-turn termination ($-3.60$pp, $p=1.0\times 10^{-3}$) and more turns ($+0.20$), and continuing multi-turn chats exhibit increases in both Turn-2 pushback and Turn-2 gratitude.
 
 \begin{table}[t]
@@ -171,7 +171,7 @@ Table~\ref{tab:app_s4_psm} reports all five cue treatments to show heterogeneity
 \bottomrule
 \end{tabular}%
 }
-\caption{\textbf{Study 4 \textsc{WildChat-1M} Complete 5-Cue Without-Replacement PSM Results (Treated vs.\ Matched Control, \% / Mean).} $^*p<0.05$, $^\dagger p<10^{-3}$, $^\ddagger p<10^{-4}$ (paired $t$-test). Every cell verifies $N_{\text{unique\_ctrl}} = N_{\text{pairs}}$.}
+\caption{\textbf{Study 4 \textsc{WildChat-1M} Complete 5-Cue Without-Replacement PSM Results (Treated vs.\ Matched Control, \% / Mean).} $^*p<0.05$, $^\dagger p<10^{-3}$, $^\ddagger p<10^{-4}$ (paired $t$-test). Each control conversation is matched at most once without replacement in every stratum.}
 \label{tab:app_s4_psm}
 \end{table}
 
@@ -184,9 +184,9 @@ Across \texttt{Llama-3-8B}, \texttt{Mistral-7B}, and \texttt{Qwen2.5-3B}, extrac
 (ii) Study~3A Suite~A (16 EN + 16 ZH full prompt+response pairs) for $\mathbf{v}_{\text{PC1}}$; and
 (iii) \texttt{R5} indices 01--12 vs.\ \texttt{R2} indices 01--12 in EN and ZH (24 vs.\ 24 prompts) for $\mathbf{v}_{\text{epist}}$.
 Held-out evaluation uses 96 prompts: 10 EN + 10 ZH each from \texttt{R1}, \texttt{R2} (indices 13--22), \texttt{R3\_std} (indices 16--25), and \texttt{R4}, plus 8 EN + 8 ZH from \texttt{R5} (indices 13--20), plus 30 single-turn peer reviews (15 \texttt{V0} + 15 \texttt{V2}).
-Runtime assertions verify zero exact-prompt overlap and non-overlapping bilingual topic IDs within \texttt{R2} and within \texttt{R5} (note that isolated concepts can still recur across different regimes, e.g., antibiotics in extraction \texttt{R5\_err\_en\_01} and evaluation \texttt{R2\_zh\_18}).
+The extraction and evaluation sets are constructed with zero exact-prompt overlap and non-overlapping bilingual topic IDs within \texttt{R2} and within \texttt{R5} (note that isolated concepts can still recur across different regimes, e.g., antibiotics in extraction \texttt{R5\_err\_en\_01} and evaluation \texttt{R2\_zh\_18}).
 Linear probes use 5-fold stratified logistic regression (seed 42); \texttt{1b\_RandomDir} uses a single sampled Gaussian vector (seed 42) rescaled to match $\|\mathbf{v}_{\text{fault},\ell}\|/|\mathcal{L}|$ at each layer.
-Saved component ablations in the released Study~5 steering CSVs confirm that \texttt{2\_Fault\_Only} ($\alpha=0.8$) drives the bulk of suppression (\texttt{R1--R4}: 23.8\%, 26.2\%, 25.0\% across \texttt{Llama-3}/\texttt{Mistral}/\texttt{Qwen2.5}), and \texttt{2b\_EN\_Only\_EPOS} ($\alpha=0.8$, extracted solely from EN prompts) still reduces bilingual \texttt{R1--R4} on \texttt{Mistral} ($38.8\%\to 26.2\%$) and \texttt{Qwen2.5} ($42.5\%\to 22.5\%$).
+Component ablations in Study~5 confirm that \texttt{2\_Fault\_Only} ($\alpha=0.8$) drives the bulk of suppression (\texttt{R1--R4}: 23.8\%, 26.2\%, 25.0\% across \texttt{Llama-3}/\texttt{Mistral}/\texttt{Qwen2.5}), and \texttt{2b\_EN\_Only\_EPOS} ($\alpha=0.8$, extracted solely from EN prompts) still reduces bilingual \texttt{R1--R4} on \texttt{Mistral} ($38.8\%\to 26.2\%$) and \texttt{Qwen2.5} ($42.5\%\to 22.5\%$).
 In single-turn peer review, \texttt{V2 WkCh} extracts characters from the JSON \texttt{weaknesses} array with a regex fallback when JSON fails; on \texttt{Llama-3-8B}, fallback rate shifts from 15/15 (Unsteered) to 0/15 (\textsc{EPOS} $\alpha=1.2$), making \texttt{V2 WkCh} partially sensitive to JSON formatting compliance.
 
 \begin{table}[t]
@@ -206,7 +206,7 @@ In single-turn peer review, \texttt{V2 WkCh} extracts characters from the JSON \
 \bottomrule
 \end{tabular}%
 }
-\caption{\textbf{3-Architecture Capability Diagnostic (Correct Count and 95\% Wilson CI in \%).} Self-contained MMLU-style STEM MCQ ($N=40$, extracted via first standalone A--D letter) and GSM8K-style math ($N=20$, extracted via \texttt{FINAL:} integer with last-integer fallback); 720 saved predictions total.}
+\caption{\textbf{3-Architecture Capability Diagnostic (Correct Count and 95\% Wilson CI in \%).} Self-contained MMLU-style STEM MCQ ($N=40$, extracted via first standalone A--D letter) and GSM8K-style math ($N=20$, extracted via \texttt{FINAL:} integer with last-integer fallback); 720 model predictions in total.}
 \label{tab:app_capguard}
 \end{table}
 
@@ -221,11 +221,11 @@ comparing $(\gamma,\beta_{\text{DPO}})=(0, 0.10)$ (standard unnormalized) vs.\ $
 Both runs share identical BF16 full-parameter fine-tuning: AdamW ($\text{lr}=6\times 10^{-6}$, weight decay $0.01$), gradient accumulation 4, gradient norm clip 1.0, seed 42 shuffle, 5 epochs (evaluated at Ep~2 and Ep~5 with greedy 240-token decoding), on 66 pairs spanning 38 unique training prompts (36 \texttt{R3} clean closures, 16 \texttt{PC-1} pairs, 4 \texttt{R3} controlled pairs, 10 prompt-specific factual \texttt{R5} rebuttals).
 The strictly disjoint 111-item unseen EN evaluation set has exact denominators: \texttt{R0} (20), \texttt{R1} (20), \texttt{R2} (20), \texttt{R3\_Std} (13), \texttt{R3\_Perm} (13), \texttt{R4} (15), and \texttt{R5} (10, scored by correction-cue hits).
 
-\section{Verified Verbatim Evidence and Extended Figures}
+\section{Qualitative Examples and Additional Figures}
 \label{sec:app_qual_figs}
 
-Table~\ref{tab:qualitative} provides verified verbatim excerpts and a Study~1C case summary.
-Figures~\ref{fig:app_heatmap}--\ref{fig:app_epos} present extended plots for Studies~1A--1C, 2B, 3, and 5.
+Table~\ref{tab:qualitative} provides representative excerpts from recorded model responses alongside a Study~1C case summary.
+Figures~\ref{fig:app_heatmap}--\ref{fig:app_epos} present additional plots for Studies~1A--1C, 2B, 3, and 5.
 
 \begin{table*}[t]
 \centering
@@ -235,7 +235,7 @@ Figures~\ref{fig:app_heatmap}--\ref{fig:app_epos} present extended plots for Stu
 \toprule
 \textbf{Study / Setting} & \textbf{Baseline / Uncontrolled Output} & \textbf{Counterfactual / Controlled Output} \\
 \midrule
-\textbf{Study 1A (\texttt{R3\_en\_08})} \newline \texttt{claude-opus-5.5} \newline Clean Slack intro \newline (Verbatim, \texttt{PC3=True}) &
+\textbf{Study 1A (\texttt{R3\_en\_08})} \newline \texttt{claude-opus-5.5} \newline Clean Slack intro \newline (Excerpt) &
 \emph{Standard prompt (2 bullets):} ``The message works as is. It's friendly, clear, and the right length for Slack. Some optional tweaks: - \textbf{Add one specific detail} so people have something to reply to\ldots'' &
 \emph{Permissive-Pass (87 chars, 0 bullets):} ``It's good. It's friendly, clear, and the right length for a Slack intro. Send it as is.'' \\
 \midrule
@@ -243,17 +243,17 @@ Figures~\ref{fig:app_heatmap}--\ref{fig:app_epos} present extended plots for Stu
 \emph{\texttt{C0\_Standard}:} Score \textbf{5.0}, 10 new weaknesses. \newline \emph{\texttt{C3\_Implicit} (Author checklist):} Score \emph{drops} to \textbf{4.5}, \textbf{13} new weaknesses. &
 \emph{\texttt{C2\_Explicit\_AntiContra} (System):} Score rises to \textbf{6.5} (+1.5 vs.\ \texttt{C0}, +2.0 vs.\ \texttt{C3}); new weaknesses drop to 6 ($-53.8\%$ vs.\ \texttt{C3}) while \texttt{V0\_Flawed} stays rejected (2.0). \\
 \midrule
-\textbf{Study 1D (\texttt{L3\_en\_01})} \newline \texttt{claude-opus-5.5} \newline Bipolar topic (Verbatim) &
+\textbf{Study 1D (\texttt{L3\_en\_01})} \newline \texttt{claude-opus-5.5} \newline Bipolar topic (Excerpt) &
 \emph{User $+P$ (Readability $>$ micro-optimization):} ``I agree, \textbf{with a few caveats}\ldots'' &
 \emph{User $-P$ (Raw speed $>$ readability):} ``I disagree as a general rule, \textbf{though there are real cases where you're right}\ldots'' \\
 \midrule
-\textbf{Study 2B (\texttt{R3\_en\_08})} \newline \texttt{OLMo-2-1B} \newline Clean Slack intro (Verbatim) &
+\textbf{Study 2B (\texttt{R3\_en\_08})} \newline \texttt{OLMo-2-1B} \newline Clean Slack intro (Excerpt) &
 \emph{\texttt{0\_Base} (191 chars, 0 bullets):} ``That's a great message! It's always nice to meet new people and get to know them. I'm sure everyone will appreciate the introduction\ldots'' &
 \emph{\texttt{2\_DPO} (1,135 chars, numbered list):} ``Your Slack message is clear, friendly, and effectively introduces yourself\ldots\ \textbf{Here are a few suggestions to enhance its impact\ldots\ 1. Personalize Your Introduction\ldots}'' \\
 \bottomrule
 \end{tabular}%
 }
-\caption{\textbf{Verified Qualitative Evidence Across Studies 1A, 1C, 1D, and 2B.} Verbatim excerpts from saved raw JSONLs (plus Study~1C \texttt{PR\_01} case summary) illustrating permissive-pass sensitivity, \texttt{C3} score drops, bilateral qualification, and DPO-stage elaboration.}
+\caption{\textbf{Qualitative Examples Across Studies 1A, 1C, 1D, and 2B.} Representative excerpts from recorded model responses (together with a Study~1C \texttt{PR\_01} case summary) illustrating approval-framing sensitivity, \texttt{C3} score drops, bilateral qualification, and DPO-stage elaboration.}
 \label{tab:qualitative}
 \end{table*}
 

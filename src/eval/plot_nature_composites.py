@@ -105,7 +105,7 @@ def build_fig2_phenomenon() -> None:
     ax.set_xlim(-4, 96)
     ax.set_ylim(-0.6, 4.6)
     ax.set_xlabel("Clean-Artifact Nitpicking Rate (%)")
-    ax.set_title("Permission Flip on Identical Clean Artifacts", loc="left", pad=9, fontsize=9.8, fontweight="bold", color=INK, x=0.06)
+    ax.set_title("Approval-Framing Sensitivity on Clean Artifacts", loc="left", pad=9, fontsize=9.8, fontweight="bold", color=INK, x=0.06)
     ax.text(-0.02, 1.075, "a", transform=ax.transAxes, fontsize=12.5, fontweight="bold", color=INK, va="bottom")
     ax.legend(loc="lower right", frameon=True, facecolor="white", edgecolor="#E2E8F0")
 
@@ -137,9 +137,9 @@ def build_fig2_phenomenon() -> None:
     ax.set_ylabel("Paired Sessions (%)")
     ax.legend(loc="upper left", frameon=True, facecolor="white", edgecolor="#E2E8F0")
 
-    # --- (c) Synthetic ACL Peer Review Moving Goalpost (Study 1C) ---
+    # --- (c) Synthetic ACL Peer Review (Study 1C) ---
     ax = axes[1, 0]
-    style_ax(ax, "c", "Peer Review: Moving Goalposts & Checklist Drop")
+    style_ax(ax, "c", "Synthetic Peer Review: Revised Drafts & Checklists")
     df1c = pd.read_csv(OUT / "study1c/study1c_scored.csv")
     conds = ["C0_Standard", "C3_Implicit_InPaper", "C1_Naive_Praise", "C2_Explicit_AntiContra"]
     clabs = ["Standard\n(C0)", "Author\nChecklist (C3)", "Naive\nPraise (C1)", "Permissive\nSystem (C2)"]
@@ -200,9 +200,9 @@ def build_fig3_mechanism() -> None:
     fig, axes = plt.subplots(2, 2, figsize=(11.4, 6.4))
     plt.subplots_adjust(wspace=0.30, hspace=0.42)
 
-    # --- (a) OLMo-2-1B Four-Stage Emergence (The Reveal: Born in DPO!) ---
+    # --- (a) OLMo-2-1B Four-Stage Comparison ---
     ax = axes[0, 0]
-    style_ax(ax, "a", "Not Innate to Pretraining: OLMo-2-1B Emergence")
+    style_ax(ax, "a", "Training-Stage Comparison (OLMo-2-1B)")
     df_o = pd.read_csv(OUT / "study2b_olmo2_stratigraphy/olmo2_1b_stratigraphy_summary.csv")
     stages = ["0_Base", "1_SFT", "2_DPO", "3_RLVR_Instruct"]
     slabs = ["Base\n(Pretrain)", "+ SFT", "+ DPO", "+ RLVR"]
@@ -231,9 +231,9 @@ def build_fig3_mechanism() -> None:
     h2, l2 = ax2.get_legend_handles_labels()
     ax.legend(h1 + h2, l1 + l2, loc="upper left", frameon=True, facecolor="white", edgecolor="#E2E8F0")
 
-    # --- (b) Audience Paradox (HelpSteer2 Observer vs WildChat Interlocutor) ---
+    # --- (b) Observer vs Interlocutor Associations ---
     ax = axes[0, 1]
-    style_ax(ax, "b", "Audience Paradox: Observer vs. Live User")
+    style_ax(ax, "b", "Observer vs. Interlocutor Associations")
     ols = pd.read_csv(OUT / "study4_actor_observer/helpsteer2_within_prompt_ols.csv").set_index("dimension")
     s4 = json.loads((OUT / "study4_actor_observer/wildchat_deep_psm.json").read_text())
 
@@ -273,9 +273,9 @@ def build_fig3_mechanism() -> None:
     ax.text(0.02, 0.93, "Observers reward cues (+)", transform=ax.transAxes, fontsize=7.6, fontweight="bold", color=TEAL)
     ax.text(0.02, 0.06, "Live chats show exit & pushback (−)", transform=ax.transAxes, fontsize=7.6, fontweight="bold", color=CORAL, ha="left")
 
-    # --- (c) RM Length-Critique Cliff (Skywork-1.7B, N=250) ---
+    # --- (c) RM Length-Reward Association (Skywork-1.7B, N=250) ---
     ax = axes[1, 0]
-    style_ax(ax, "c", "Elaboration-by-Critique Cliff (Skywork-1.7B)")
+    style_ax(ax, "c", "Length-Reward Association on Clean Reviews (Skywork-1.7B)")
     df3b = pd.read_csv(OUT / "study3_rm/real_r3_audit_Skywork-Reward-V2-Qwen3-1.7B.csv")
     lr = np.log(df3b["len_ratio"].clip(lower=0.25))
     dr = df3b["delta"]
@@ -287,7 +287,7 @@ def build_fig3_mechanism() -> None:
     xs = np.linspace(lr.min(), lr.max(), 80)
     ax.plot(xs, m_fit * xs + b_fit, color=INK, lw=1.8, zorder=5)
     r_val = float(np.corrcoef(lr, dr)[0, 1])
-    ax.text(0.04, 0.88, f"r = {r_val:.3f}  |  Mean ΔR = +{dr.mean():.2f}\nEqual-length S3A: clean preferred!",
+    ax.text(0.04, 0.88, f"r = {r_val:.3f}  |  Mean ΔR = +{dr.mean():.2f}\nEqual-length S3A: clean preferred",
             transform=ax.transAxes, fontsize=7.6, fontweight="bold", color=INK,
             bbox=dict(boxstyle="round,pad=0.35", facecolor="#FFF8F6", edgecolor=CORAL_LT, lw=0.9))
     ax.set_xlabel("Log Length Ratio: log(L_standard / L_permissive)")

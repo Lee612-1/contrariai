@@ -26,8 +26,7 @@ unlicensed contrastive negation (\textbf{\texttt{PC-1}}: \emph{``It's not X---it
 affirm-then-qualify pivots (\textbf{\texttt{PC-2}}: opening validation followed by \emph{``However\ldots''}, measured by the post-pivot character share \textbf{CRR}), and
 unsolicited fault-finding (\textbf{\texttt{PC-3}}: uninvited improvement lists or newly raised review weaknesses).
 
-In this paper, we follow a detective arc from everyday irritation to underlying mechanism and back to what it reveals about machine intelligence.
-First (\S\ref{sec:phenomenon}), across 5,856 evaluations (6,256 responses) of 13 frontier models, we establish that performative contrarianism is not a subjective impression---and is strikingly sensitive to whether the model feels \emph{permitted} to stop.
-Second (\S\ref{sec:origin}), we ask where this reflex comes from and uncover a surprise: pretrained base models rarely exhibit it.
-Instead, it emerges during post-training preference optimization, propelled by an \emph{observer illusion} \citep{amabile1983brilliant} and a reward-model length trap we call \emph{Elaboration-by-Critique}.
-Third (\S\ref{sec:mitigation}), grounded in this mechanism, we test interventions at three levels---framing, residual representations, and preference loss---before stepping back (\S\ref{sec:discussion}) to ask whether the problem is truly solved, and why knowing \emph{when to stop talking} is an underrated half of intelligence.
+We investigate performative contrarianism through behavioral evaluation, analysis of post-training mechanisms, and targeted interventions.
+First (\S\ref{sec:phenomenon}), across 5,856 evaluations (6,256 responses) of 13 frontier models, we establish that performative contrarianism is systematic across tasks and strikingly sensitive to whether the model is explicitly permitted to approve.
+Second (\S\ref{sec:origin}), tracing open models across training checkpoints reveals that pretrained base models rarely exhibit this behavior; instead, it emerges during preference optimization, propelled by divergent observer and interlocutor incentives \citep{amabile1983brilliant} and length-correlated critique in reward models.
+Third (\S\ref{sec:mitigation}), grounded in this mechanism, we evaluate interventions across three levels---prompt framing, residual representations, and preference optimization---before discussing (\S\ref{sec:discussion}) the resulting trade-offs between sycophancy and reflexive critique in interactive alignment.

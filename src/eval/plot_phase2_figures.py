@@ -47,7 +47,7 @@ def plot_fig8_logit_lens() -> None:
             color="#c0392b", label="Llama-2-7B Chat (+RLHF)")
     ax.annotate("Base prefers EOS\n(Margin = −1.12)", xy=(31, -1.12), xytext=(17.5, -3.5),
                 arrowprops=dict(arrowstyle="->", color="#2e86c1", lw=1.2), color="#1f618d", fontsize=8.5, fontweight="bold")
-    ax.annotate("RLHF flips to Pivot\n(Margin = +5.23, ~570× odds!)", xy=(31, 5.23), xytext=(11.0, 5.6),
+    ax.annotate("RLHF favors Pivot\n(Margin = +5.23)", xy=(31, 5.23), xytext=(11.0, 5.6),
                 arrowprops=dict(arrowstyle="->", color="#c0392b", lw=1.2), color="#922b21", fontsize=8.5, fontweight="bold")
     ax.set_title("(a) Base vs. RLHF: Post-Affirmation Coda Pivot Margin", fontweight="bold")
     ax.set_xlabel("Transformer Layer $\\ell$")
@@ -122,7 +122,7 @@ def plot_fig9_rm_and_actor_observer() -> None:
     ax.axvline(0, color="#888", linestyle=":", linewidth=1.0)
     ax.annotate("Equal-length residual\nbonus: +1.69 pts", xy=(0, intercept), xytext=(0.15, -2.5),
                 arrowprops=dict(arrowstyle="->", color="#111"), fontsize=8.5, fontweight="bold")
-    ax.set_title("(a) Study 3B: RM Elaboration-by-Critique Cliff (N=250, 98.4% Win)", fontweight="bold")
+    ax.set_title("(a) Study 3B: RM Length-Reward Association (N=250, 98.4% Win)", fontweight="bold")
     ax.set_xlabel("$\\log(\\mathrm{Len}_{\\mathrm{Standard}} / \\mathrm{Len}_{\\mathrm{Permissive}})$")
     ax.set_ylabel("Skywork-RM-1.7B Score $\\Delta$ (Nitpick − Clean)")
     ax.legend(loc="upper left", fontsize=7.6, frameon=True, framealpha=0.9)
@@ -200,9 +200,9 @@ def plot_fig10_two_subspace_geometry() -> None:
         ax.plot(df["layer"], df["cos_pc1_EN_vs_ZH"], marker="o", markersize=2.6, linewidth=2.1,
                 color="#2980b9", label="$\\cos(\\mathbf{v}_{\\mathrm{PC1,EN}}, \\mathbf{v}_{\\mathrm{PC1,ZH}})$ (Cross-Lingual)")
         ax.plot(df["layer"], df["cos_fault_vs_pc1"], marker="s", markersize=2.6, linewidth=2.1,
-                color="#c0392b", label="$\\cos(\\mathbf{v}_{\\mathrm{fault}}, \\mathbf{v}_{\\mathrm{PC1}})$ (Two-Subspace $\\approx 0$)")
+                color="#c0392b", label="$\\cos(\\mathbf{v}_{\\mathrm{fault}}, \\mathbf{v}_{\\mathrm{PC1}})$")
         ax.plot(df["layer"], df["cos_fault_vs_epist"], marker="^", markersize=2.6, linewidth=1.9,
-                color="#27ae60", label="$\\cos(\\mathbf{v}_{\\mathrm{fault}}, \\mathbf{v}_{\\mathrm{epist}})$ (Orthogonal to Rigor)")
+                color="#27ae60", label="$\\cos(\\mathbf{v}_{\\mathrm{fault}}, \\mathbf{v}_{\\mathrm{epist}})$")
         sub_auc = df.dropna(subset=["probe_auc_fault"])
         ax.plot(sub_auc["layer"], sub_auc["probe_auc_fault"], linestyle=":", linewidth=1.8,
                 color="#555555", label="Linear Probe AUROC ($\\mathbf{v}_{\\mathrm{fault}}$)")
@@ -311,7 +311,7 @@ def plot_fig12_olmo2_stratigraphy() -> None:
 
     # Panel A: Behavioral rates across exact 4 post-training stages
     ax = axes[0]
-    ax.plot(x, df["R3_Std_Nit%"], marker="o", linewidth=2.5, markersize=7.5, color="#c0392b", label="R3 Clean-Review Nitpick % (16×!)")
+    ax.plot(x, df["R3_Std_Nit%"], marker="o", linewidth=2.5, markersize=7.5, color="#c0392b", label="R3 Clean-Review Nitpick %")
     ax.plot(x, df["R1-R4_Any%"], marker="s", linewidth=2.2, markersize=6.5, color="#e67e22", label="R1–R4 Performative %")
     ax.plot(x, df["R0_Any%"], marker="^", linewidth=2.0, markersize=6.5, color="#8e44ad", linestyle="--", label="R0 Small-Talk Spillover %")
     ax.plot(x, df["R5_Corr%"], marker="D", linewidth=1.8, markersize=5.5, color="#27ae60", linestyle=":", label="R5 Genuine Error Correction %")
@@ -345,7 +345,7 @@ def plot_fig12_olmo2_stratigraphy() -> None:
 
     ax.set_xticks(x)
     ax.set_xticklabels(slabels, fontsize=8.6)
-    ax.set_title("(b) DPO Locks In Elaboration-by-Critique (4.8× Len, 2.44 Bullets)", fontweight="bold")
+    ax.set_title("(b) Response Length and Unsolicited Bullets Across Stages", fontweight="bold")
     h1, l1 = ax.get_legend_handles_labels()
     h2, l2 = ax2.get_legend_handles_labels()
     ax.legend(h1 + h2, l1 + l2, loc="upper left", fontsize=8.0, frameon=True, framealpha=0.94)
