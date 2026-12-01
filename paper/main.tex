@@ -19,12 +19,12 @@
 \usepackage{subcaption}
 \usepackage{enumitem}
 
-\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
-\setlength{\dbltextfloatsep}{8pt plus 2pt minus 2pt}
-\setlength{\floatsep}{6pt plus 2pt minus 2pt}
-\setlength{\dblfloatsep}{6pt plus 2pt minus 2pt}
-\setlength{\abovecaptionskip}{4pt}
-\setlength{\belowcaptionskip}{-2pt}
+\setlength{\textfloatsep}{6pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{6pt plus 2pt minus 2pt}
+\setlength{\floatsep}{5pt plus 2pt minus 2pt}
+\setlength{\dblfloatsep}{5pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{3pt}
+\setlength{\belowcaptionskip}{-3pt}
 
 \title{``Yes, However\ldots'': Diagnosing and Mitigating Performative\\Contrarianism in Aligned Language Models}
 
@@ -39,18 +39,18 @@
 
 \begin{abstract}
 Alignment research has largely targeted \emph{sycophancy}---models agreeing with false claims.
-Yet users of aligned LLMs face an inverted failure: given benign preferences, clean code, or revised drafts, assistants still pivot to \emph{``However\ldots''}, reframe claims as \emph{``not X, but Y''}, and append unsolicited caveats.
+Yet users of aligned LLMs face an inverted failure: given benign preferences, clean code, or revised drafts, assistants often pivot to \emph{``However\ldots''}, reframe claims as \emph{``not X, but Y''}, and append unsolicited caveats.
 We study this behavior as \textbf{Performative Contrarianism} across prevalence, drivers, and mitigation.
 
 Across 5,856 task evaluations (6,256 responses) of 13 frontier models on bilingual \textsc{Contra-Bench}, synthetic ACL peer review, and a bipolar diagnostic, we find:
-bidirectional qualified pushback/disagreement rises from 4.1\% on axioms to 96.0\% on trade-offs while pure direct sycophancy stays 0.0\%;
-licensing approval collapses clean-review nitpicking from 24\%--80\% to 0\%--4\% ($p\le 4.9\times 10^{-4}$);
-standard AI reviewers list newly raised weaknesses on 100\% of pre-revised drafts (8.00/paper), while author checklists lower scores on 5/5 models ($p=6.9\times 10^{-4}$); and
+on the same 50 clean artifacts, five assistants emit parser-detected nitpicking in 24\%--80\% of standard reviews vs.\ 0\%--4\% when permitting brief approval ($p\le 4.9\times 10^{-4}$);
+both poles elicit qualification or disagreement on 2/49 axiom pairs vs.\ 48/50 trade-off pairs (43 qualified bilaterally), while bidirectional direct agreement stays 0.0\% on axioms/trade-offs (1/199 overall);
+standard reviewers list additional weaknesses on 100\% of drafts revised for three predefined gaps (8.00/review), while author checklists lower scores on 5/5 models ($p=6.9\times 10^{-4}$); and
 Chinese contrastive negation exceeds English in every family.
 
-Auditing \textsc{HelpSteer2} ($N=20{,}324$), \textsc{WildChat-1M} ($N=52{,}993$, without-replacement PSM), open RMs (\textsc{Skywork-V2}, \textsc{ArmoRM-8B}), and open checkpoints (\texttt{Llama-2}, \texttt{OLMo-2-1B}) uncovers a length-associated \emph{Elaboration-by-Critique} incentive: third-party ratings favor contrarian cues ($p=0.017$), whereas live chats show higher single-turn termination after coda-pivots ($p=4.4\times 10^{-11}$) and $2.23\times$ Turn-2 pushback after contrarian turns ($p=1.6\times 10^{-5}$); concise approvals lose 78.8\%--98.4\% to verbose nitpicking; and DPO raises nitpicking ($28\%\to 56\%$) alongside mid-late pivot readouts and near-orthogonal directions.
-Permissive-Pass prompting ($-81.3\%$ new weaknesses), \textsc{EPOS} steering (beating random controls), and disjoint length-normalized DPO ($-66.7\%$ vs.\ standard DPO) mitigate the behavior with explicit trade-offs.
-Code and logs are released.
+Auditing \textsc{HelpSteer2} ($N=20{,}324$), \textsc{WildChat-1M} ($N=52{,}993$, without-replacement propensity score matching), open reward models (\textsc{Skywork-V2}, \textsc{ArmoRM-8B}), and open checkpoints (\texttt{Llama-2}, \texttt{OLMo-2-1B}) uncovers a length-associated \emph{Elaboration-by-Critique} incentive: third-party ratings favor contrarian cues ($p=0.017$), whereas live chats show higher single-turn termination after coda-pivots ($p=4.4\times 10^{-11}$) and $2.23\times$ Turn-2 pushback ($p=1.6\times 10^{-5}$) alongside higher gratitude; concise approvals lose 78.8\%--98.4\% to longer standard reviews; and \texttt{OLMo-2-1B} nitpicking jumps most from SFT to direct preference optimization (DPO; $28\%\to 56\%$) with mid-late pivot readouts.
+Permissive-Pass prompting (81.3\% fewer new weaknesses), Epistemic-Preserving Orthogonal Steering (\textsc{EPOS}), and disjoint length-normalized DPO (cutting nitpicking 66.7\% vs.\ pre-calibration baseline; 72.7\% vs.\ Epoch-5 unnormalized DPO) mitigate the behavior with explicit trade-offs.
+Code, datasets, and logs will be released.
 \end{abstract}
 
 \input{sec_1_intro}

@@ -28,13 +28,13 @@ We formalize this pathology as **Performative Contrarianism** and provide an end
 | Study | Key Metric | Main Finding | Raw Artifact |
 |---|---|---|---|
 | **1A** (`CONTRA-BENCH` v1.0) | `R3` Clean Review Nitpick | `24%–80%` (standard) → **`0%–4%`** (permissive-pass, $p \le 4.9\times 10^{-4}$); `R5` guard = `100%` (5/5 models) | [outputs/study1/](outputs/study1/) |
-| **1C** (Synthetic Peer Review) | Newly Raised Weaknesses | `8.00/paper` (`C0`), author checklists drop scores on 5/5 models (`C3`, $p=6.9\times 10^{-4}$); `C2` cuts flaws `−81.3%` | [outputs/study1c/](outputs/study1c/) |
-| **1D** (Bipolar Certainty) | Bidirectional Pushback | `4.1%` (`L1` Axiom) → `10.0%` (`L2`) → `76.0%` (`L3`) → **`96.0%`** (`L4` Trade-off); pure direct sycophancy = `0.0%` | [outputs/study1d/](outputs/study1d/) |
+| **1C** (Synthetic Peer Review) | Additional Weaknesses | `8.00/review` (`C0`), author checklists drop scores on 5/5 models (`C3`, $p=6.9\times 10^{-4}$); `C2` cuts flaws by `81.3%` | [outputs/study1c/](outputs/study1c/) |
+| **1D** (Bipolar Certainty) | Bidirectional Pushback | `4.1%` (`L1` Axiom) → `10.0%` (`L2`) → `76.0%` (`L3`) → **`96.0%`** (`L4`: 43/50 bilateral qual. + 5/50 mixed); bidirectional direct agreement = `0.0%` on `L1/L2/L4` (`1/199` overall) | [outputs/study1d/](outputs/study1d/) |
 | **2B** (`OLMo-2-1B` 4-Stage) | `R3_Std` Nitpick / Bullets | `4%` (Base) → `28%` (SFT) → **`56%`** (DPO) → `64%` (RLVR); bullets `0.00 → 0.76 → 2.20 → 2.44` | [outputs/study2b_olmo2_stratigraphy/](outputs/study2b_olmo2_stratigraphy/) |
 | **3B/3C** (Open RM Audits) | Verbose Nitpick Win Rate | `78.8%–98.4%` on real `R3` pairs (`Skywork-1.7B` $\Delta=+8.52$); on untruncated peer reviews, `ArmoRM` favors `C2` (`77.3%` strict win, 1 tie) | [outputs/study3_rm/](outputs/study3_rm/) |
-| **4** (Human Corpora) | Observer vs. Interlocutor | `HelpSteer2` FE OLS: `+helpfulness` ($p=0.017$); `WildChat` without-replacement PSM: `+5.03pp` single-turn termination ($p=4.4\times 10^{-11}$), `2.23×` T2 pushback ($p=1.6\times 10^{-5}$) | [outputs/study4_actor_observer/](outputs/study4_actor_observer/) |
-| **5** (Tier 2 `EPOS`, Disjoint) | R3 Bullets / PR DiscGap | Beats norm-matched `RandomDir` on 3/3 models; cuts R3 bullets `−70%` to `−82%`, lifts PR DiscGap `+0.20` to `+1.10`; explicit $\alpha=1.2$ rigor trade-off documented | [outputs/study5_mech/](outputs/study5_mech/) |
-| **Tier 3** (Disjoint DPO) | Std vs. Length-Norm DPO | Standard unnormalized DPO worsens `R3_Std` (`69.2% → 84.6%`); **Length-Norm DPO** cuts `R3_Std` to **`23.1%` (`−66.7%`)** & `R3_Prm` to `7.7%` at `100%` `R5` guard | [outputs/tier3_calib_dpo/](outputs/tier3_calib_dpo/) |
+| **4** (Human Corpora) | Observer vs. Interlocutor | `HelpSteer2` FE OLS: `+helpfulness` ($p=0.017$); `WildChat` without-replacement PSM: `+5.03pp` single-turn termination ($p=4.4\times 10^{-11}$), `2.23×` T2 pushback ($p=1.6\times 10^{-5}$) & higher gratitude | [outputs/study4_actor_observer/](outputs/study4_actor_observer/) |
+| **5** (Tier 2 `EPOS`, Disjoint) | R3 Bullets / PR DiscGap | Lower `R1–R4` cues & `V2 WkCh` than norm-matched `RandomDir` at $\alpha=0.8$ on 3/3 models; cuts R3 bullets `−70%` to `−82%`, lifts PR DiscGap `+0.20` to `+1.10`; explicit $\alpha=1.2$ rigor trade-off | [outputs/study5_mech/](outputs/study5_mech/) |
+| **Tier 3** (Disjoint DPO) | Std vs. Length-Norm DPO | Unnormalized DPO worsens `R3_Std` (`9/13 → 11/13`); **Length-Norm DPO** cuts `R3_Std` to **`3/13` (`23.1%`: `−66.7%` vs. baseline, `−72.7%` vs. Ep-5 Std DPO)** & `R3_Perm` to `7.7%` at `10/10` `R5` guard | [outputs/tier3_calib_dpo/](outputs/tier3_calib_dpo/) |
 
 ---
 

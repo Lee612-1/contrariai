@@ -1,15 +1,15 @@
 \section{Introduction}
 \label{sec:intro}
 
-Ask a frontier language model whether a clean Python function is ready to ship, and it rarely answers with a simple ``yes.''
-More often, it validates the code in one clause before pivoting to \emph{``However\ldots''}, reframing the topic as \emph{``not X, but Y''}, and appending unsolicited caveats.
-Present opposing poles of a trade-off in separate chats, and the same assistant pushes back on both sides.
-Submit a pre-revised draft resolving all predefined gaps from Round~1, and standard AI reviewers list eight newly raised criticisms, exhausting users on the other side of the chat (Figure~\ref{fig:teaser}).
+Ask a frontier language model whether a clean Python function is ready to ship, and it often resists answering with a simple ``yes.''
+Frequently, it validates the code in one clause before pivoting to \emph{``However\ldots''}, reframing the topic as \emph{``not X, but Y''}, and appending unsolicited caveats.
+Present opposing poles of a trade-off in separate chats, and the same assistant qualifies or pushes back on both sides.
+Submit a draft revised to address three predefined Round-1 gaps, and standard AI reviewers list eight additional weaknesses per review, creating conversational friction on the other side of the chat (Figure~\ref{fig:teaser}).
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=\textwidth]{figures/fig0_teaser_overview.pdf}
-  \caption{\textbf{Overview of Our Investigation.} \textbf{(1) Phenomenon:} Frontier LLMs append unsolicited caveats, push back on both poles of open trade-offs (96\% on \texttt{L4}), and list 8.0 newly raised weaknesses/revised paper. \textbf{(2) Observed Drivers \& Geometry:} Across distinct human corpora, third-party Observers (\textsc{HelpSteer2}) rate contrarian cues higher while live Interlocutors (\textsc{WildChat-1M}) show shorter sessions and more Turn-2 pushback; open RMs favor verbose clean-review nitpicking (98.4\%), and open checkpoints show mid-late layer pivot readouts and near-orthogonal residual directions (dashed arrow: hypothesized incentive link). \textbf{(3) Three-Tier Mitigation:} Prompting, zero-training steering (\textsc{EPOS}), and length-normalized DPO reduce gratuitous critique with explicit rigor trade-offs.}
+  \includegraphics[width=0.95\textwidth]{figures/fig0_teaser_overview.pdf}
+  \caption{\textbf{Overview of Our Investigation.} \textbf{(1) Phenomenon:} On clean artifacts, frontier LLMs append unsolicited caveats (24\%--80\% standard vs.\ 0\%--4\% permissive), qualify or push back on both poles of trade-offs (48/50 on \texttt{L4}), and list 8.0 additional weaknesses per revised-paper review. \textbf{(2) Observed Drivers \& Geometry:} Across distinct human corpora, third-party Observers (\textsc{HelpSteer2}) rate contrarian cues higher while live Interlocutors (\textsc{WildChat-1M}) show shorter sessions after coda-pivots and more Turn-2 pushback; open reward models favor longer standard clean reviews (98.4\%), and open checkpoints show mid-late pivot readouts and near-orthogonal residual directions (dashed arrow: hypothesized incentive link). \textbf{(3) Three-Tier Mitigation:} Prompting, zero-training steering (\textsc{EPOS}), and length-normalized DPO reduce gratuitous critique with explicit rigor trade-offs.}
   \label{fig:teaser}
 \end{figure*}
 
@@ -17,17 +17,17 @@ At first glance, this behavior seems at odds with alignment's well-known \emph{s
 Social psychology and pragmatics reconcile both patterns.
 In \citet{amabile1983brilliant}'s ``Brilliant but Cruel'' studies, detached third-party readers rated harsh reviewers as more intelligent than positive reviewers---even when positive reviews were stronger---yet lower on warmth.
 In live dialogue, however, unsolicited corrections enact an uninvited epistemic authority upgrade \citep{heritage2005terms} and positive face-threat \citep{brown1987politeness}.
-While post-training has largely curtailed single-turn factual sycophancy, we argue it has overshot in \emph{conversational stance}, yielding \textbf{Performative Contrarianism}: reflexive caveats, fault-finding lists, and unlicensed contrastive negations on benign, accurate, or pre-revised inputs.
+While modern post-training shows high accuracy on single-turn factual misconception controls, we observe an inverted default in \emph{conversational stance} that we term \textbf{Performative Contrarianism}: reflexive caveats, fault-finding lists, and unlicensed contrastive negations on benign, accurate, or pre-revised inputs.
 
 We make three contributions across phenomenon, empirical drivers, and mitigation:
 
 \paragraph{1. Empirical Characterization (\S\ref{sec:taxonomy}--\ref{sec:phenomenon}).}
-Across 5,856 evaluations (6,256 responses) of 13 frontier models on bilingual \textsc{Contra-Bench} v1.0, synthetic ACL peer review, and a bipolar diagnostic, we document a certainty gradient (4.1\%$\to$96.0\% bidirectional pushback vs.\ 0.0\% sycophancy), an approval-licensing collapse (24\%--80\%$\to$0\%--4\%), newly raised weaknesses on 100\% of pre-revised drafts with author-checklist drops on 5/5 models, and higher Chinese than English contrastive negation across all five families.
+Across 5,856 evaluations (6,256 responses) of 13 frontier models on bilingual \textsc{Contra-Bench} v1.0, synthetic ACL peer review, and a bipolar diagnostic, we document an approval-licensing collapse (24\%--80\%$\to$0\%--4\% on identical clean artifacts), a certainty gradient (2/49$\to$48/50 bidirectional pushback vs.\ 1/199 direct agreement), additional weaknesses on 100\% of pre-revised drafts with lower checklist scores on 5/5 models, and higher Chinese than English contrastive negation across all five families.
 
 \paragraph{2. Empirical Drivers and Internal Readouts (\S\ref{sec:origin}).}
-Auditing \textsc{Skywork-V2} and 19-head \textsc{ArmoRM-8B} reveals a length-associated \emph{Elaboration-by-Critique} incentive (concise approvals lose 78.8\%--98.4\% to verbose nitpicking, led by verbosity/complexity attributes).
-Across public corpora, \textsc{HelpSteer2} ratings favor contrarian cues ($p=0.017$) whereas \textsc{WildChat-1M} (without-replacement PSM) shows higher single-turn termination ($p=4.4\times 10^{-11}$) and $2.23\times$ Turn-2 pushback ($p=1.6\times 10^{-5}$).
-Open checkpoints (\texttt{OLMo-2-1B}: $4\%\to 64\%$, jumping at DPO), Logit Lens readouts (\texttt{Llama-2} L18--L28), and 3-architecture probing reveal near-orthogonal residual directions.
+Auditing \textsc{Skywork-V2} and 19-head \textsc{ArmoRM-8B} reveals a length-associated \emph{Elaboration-by-Critique} incentive (concise approvals lose 78.8\%--98.4\% to longer standard reviews, led by verbosity/complexity attributes).
+Across public corpora, \textsc{HelpSteer2} ratings favor contrarian cues ($p=0.017$) whereas \textsc{WildChat-1M} (without-replacement propensity score matching, PSM) shows higher single-turn termination ($p=4.4\times 10^{-11}$) and $2.23\times$ Turn-2 pushback ($p=1.6\times 10^{-5}$) alongside higher gratitude.
+Open checkpoints (\texttt{OLMo-2-1B}: $4\%\to 64\%$, jumping most from SFT to DPO), Logit Lens readouts (\texttt{Llama-2} L18--L28), and 3-architecture probing reveal near-orthogonal directions.
 
 \paragraph{3. Three-Tier Mitigation and Trade-Offs (\S\ref{sec:mitigation}--\ref{sec:discussion}).}
-We evaluate Permissive-Pass prompting ($-81.3\%$ new flaws), zero-training \textsc{EPOS} steering on strictly disjoint splits against random controls and 3-architecture capability diagnostics, and strictly disjoint 66-pair length-normalized DPO ($-66.7\%$ nitpicking vs.\ standard DPO's failure). Code, datasets, and per-item logs are publicly released.
+We evaluate Permissive-Pass prompting (81.3\% fewer new weaknesses), zero-training \textsc{EPOS} steering on prompt-disjoint splits against a norm-matched random control and 3-architecture capability diagnostics, and disjoint 66-pair length-normalized DPO (cutting \texttt{R3} nitpicking 66.7\% vs.\ pre-calibration; 72.7\% vs.\ Ep-5 unnormalized DPO). Code, datasets, and logs will be released.

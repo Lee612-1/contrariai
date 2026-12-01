@@ -2,27 +2,27 @@
 \label{sec:discussion}
 
 \paragraph{Performative Style vs.\ Epistemic Judgment.}
-Our results highlight a core tension in preference alignment: when evaluators equate hedged critique with competence \citep{amabile1983brilliant,pennycook2015bullshit} and reward models amplify length-correlated elaboration \citep{singhal2024longway,dubois2024length}, models perform the \emph{rhetorical surface} of scrutiny even on clean or pre-revised inputs.
-The sharp contrast between standard and permissive-pass clean reviews ($24\%\text{--}80\% \to 0\%\text{--}4\%$) indicates that default framing---not inability to recognize quality---drives much unsolicited nitpicking.
+When evaluators equate hedged critique with competence \citep{amabile1983brilliant} and RMs favor length-correlated elaboration \citep{singhal2024longway,dubois2024length}, models emit the \emph{rhetorical surface} of scrutiny even on clean or pre-revised inputs.
+The collapse from standard to permissive-pass clean reviews ($24\%\text{--}80\% \to 0\%\text{--}4\%$) indicates that default framing---not inability to recognize quality---drives much unsolicited nitpicking.
 
 \paragraph{Downstream Costs and Evaluation Blind Spots.}
-In AI peer review (Study~1C), listing eight newly raised weaknesses per revised draft risks burying critical defects beneath low-signal caveats.
-Across public corpora, the divergent associations in \textsc{HelpSteer2} vs.\ \textsc{WildChat-1M} highlight an evaluation blind spot: static single-turn observer ratings reward comprehensive coverage, whereas interactive collaborators also value proportional effort and conversational closure \citep{brown1987politeness,fiske2002stereotype}.
+In AI peer review (Study~1C), listing eight additional weaknesses per revised-paper review risks burying critical defects beneath low-signal caveats.
+Across public corpora, \textsc{HelpSteer2} vs.\ \textsc{WildChat-1M} highlights a blind spot: static observer ratings reward coverage, whereas live chats show earlier single-turn termination after coda-pivots alongside mixed Turn-2 pushback and gratitude \citep{brown1987politeness,fiske2002stereotype}.
 
 \paragraph{Mitigation Complementarity and Trade-Offs.}
-Permissive-Pass prompting (Tier~1) works immediately on APIs but needs system privilege and leaves residual critique.
-Latent steering (Tier~2) beats random controls with zero training, yet $\alpha=1.2$ trades off \texttt{R5} accuracy while \texttt{Gate-EPOS} preserves \texttt{R5} at softer suppression.
-Length-normalized preference calibration (Tier~3) outperforms standard unnormalized DPO on identical disjoint pairs, motivating closure-aware, length-debiased post-training.
+Permissive-Pass prompting (Tier~1) works immediately on APIs but leaves residual critique and does not transfer to author checklists (\texttt{C3}).
+Latent steering (Tier~2) yields lower \texttt{R1--R4} cues than a sampled random direction at $\alpha=0.8$ with zero training, yet $\alpha=1.2$ trades off \texttt{R5} cues while \texttt{Gate-EPOS} preserves \texttt{R5} at softer suppression.
+Length-normalized DPO (Tier~3) cuts \texttt{R3\_Std} to 3/13 vs.\ 11/13 under unnormalized DPO on identical disjoint pairs, motivating closure-aware, length-debiased post-training.
 
 \section{Related Work}
 \label{sec:related}
 
 Prior work studies single-turn propositional sycophancy \citep{perez2023discovering,sharma2024sycophancy}, social sycophancy \citep{cheng2025elephant}, and multi-turn conformity \citep{hong2025sycon}; we examine the complementary quadrant---unsolicited contrarian pushback on sound or pre-revised inputs---while auditing anti-sycophancy guards.
-Prior studies of verbosity bias in RMs and DPO \citep{singhal2024longway,dubois2024length,park2024disentangling,lu2024sampo} motivate our Study~3 audit and Tier~3 length-normalized vs.\ standard DPO ablation.
-Extending residual steering and targeted alignment edits \citep{nostalgebraist2020logitlens,turner2023activation,zou2023repe,arditi2024refusal,chen2024pinpoint}, we evaluate dual-subspace steering against random controls and capability diagnostics across three architectures.
+Verbosity bias in RMs and DPO \citep{singhal2024longway,dubois2024length,park2024disentangling,lu2024sampo} motivates Study~3 and Tier~3.
+Extending residual steering and targeted alignment edits \citep{nostalgebraist2020logitlens,turner2023activation,zou2023repe,arditi2024refusal,chen2024pinpoint}, we evaluate dual-subspace steering against a norm-matched random direction and capability diagnostics across three architectures.
 
 \section{Conclusion}
 \label{sec:conclusion}
 
-We investigated \textbf{Performative Contrarianism} across 5,856 frontier API evaluations, open checkpoints, reward models, and public human corpora, documenting approval-licensing sensitivity on clean artifacts, persistent newly raised weaknesses in peer review, a sharp certainty gradient in bipolar prompts, divergent observer-vs.-interlocutor associations, and a length-associated RM preference amplified during DPO.
-Across prompting, zero-training \textsc{EPOS} steering (beating random controls), and disjoint length-normalized DPO, we show gratuitous fault-finding can be reduced while mapping rigor and capability trade-offs: effective alignment requires both challenging false premises and the restraint to let a good answer stand.
+We investigated \textbf{Performative Contrarianism} across 5,856 frontier evaluations, open checkpoints, RMs, and public corpora, documenting approval-licensing sensitivity, persistent peer-review weaknesses, a bipolar certainty gradient, divergent observer-vs.-interlocutor associations, and a length-associated RM preference alongside a large SFT-to-DPO jump in \texttt{OLMo-2-1B}.
+Across prompting, zero-training \textsc{EPOS} steering, and disjoint length-normalized DPO, we show gratuitous fault-finding can be reduced while mapping rigor and capability trade-offs: effective alignment requires both challenging false premises and the restraint to let a good answer stand.

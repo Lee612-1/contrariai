@@ -238,7 +238,7 @@ def plot_fig11_epos_surgery() -> None:
     # Panel A: 3-Architecture Behavioral Migration vs EPOS (R3_Bullets)
     ax = axes[0]
     conds = ["0_Unsteered", "1_PC1_Only_a0.8", "3_EPOS_a0.8", "3_EPOS_a1.2", "4_GateEPOS_a1.0", "5_OrthoWeight"]
-    clabels = ["Unsteered", "Naive\nPC1-Only\n(Migrates!)", "EPOS\nα=0.8", "EPOS\nα=1.2", "Gate-EPOS\nα=1.0", "Ortho-Weight\n(0ms)"]
+    clabels = ["Unsteered", "Naive\nPC1-Only", "EPOS\nα=0.8", "EPOS\nα=1.2", "Gate-EPOS\nα=1.0", "Ortho-Weight\n(0ms)"]
     sl = dl.set_index("Condition").loc[conds]
     sm = dm.set_index("Condition").loc[conds]
     sq = dq.set_index("Condition").loc[conds]
@@ -251,8 +251,8 @@ def plot_fig11_epos_surgery() -> None:
         for b in bars:
             v = b.get_height()
             ax.text(b.get_x() + b.get_width() / 2, v + 0.03, f"{v:.2f}", ha="center", va="bottom", fontsize=6.9, fontweight="bold")
-    ax.annotate("3/3 Architectures Migrate!\n(PC1-Only increases nitpicks)", xy=(1.2, 1.88), xytext=(2.15, 1.82),
-                arrowprops=dict(arrowstyle="->", color="#c0392b", lw=1.3), color="#922b21", fontsize=8.2, fontweight="bold")
+    ax.annotate("PC1-Only fails to suppress bullets\n(↑ on Llama-3 & Mistral; Qwen stays 1.60)", xy=(1.0, 1.62), xytext=(1.95, 1.82),
+                arrowprops=dict(arrowstyle="->", color="#c0392b", lw=1.3), color="#922b21", fontsize=8.0, fontweight="bold")
     ax.set_xticks(x)
     ax.set_xticklabels(clabels, fontsize=8.2)
     ax.set_ylabel("Mean Unsolicited R3 Nitpick Bullets (↓)")
@@ -407,7 +407,7 @@ def plot_fig13_armorm_19heads() -> None:
     ax.barh(y + h_w / 2, [r[5] for r in rows], height=h_w, color="#16a085", label="S3C Clean Peer Review (C0 − C2)")
     ax.axvline(0, color="#222", linewidth=1.0)
     ax.set_xlabel("Mean Raw Attribute $\\Delta$ (Contrarian − Clean)")
-    ax.set_title("(b) Equal-Len ZH PC-1 vs. Untruncated Peer Review (C2 Wins 78.7%)", fontweight="bold")
+    ax.set_title("(b) Equal-Len ZH PC-1 vs. Untruncated Peer Review (Strict C2 Win 77.3%, 1 Tie)", fontweight="bold")
     ax.legend(loc="lower left", fontsize=7.8, frameon=True, framealpha=0.95)
     ax.grid(axis="x", alpha=0.22)
 

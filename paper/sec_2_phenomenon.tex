@@ -7,24 +7,24 @@ Crossing these axes distinguishes \emph{Calibrated Alignment} (sound $+$ direct)
 We note that these quadrants organize interactional tendencies rather than claiming every qualification of a true statement is unwarranted; distinguishing helpful nuance from gratuitous pushback requires regime-specific controls.
 
 Drawing on metalinguistic negation \citep{horn1985metalinguistic,horn1989natural}, common ground \citep{stalnaker2002common}, epistemic authority upgrades \citep{heritage2005terms}, and politeness theory \citep{brown1987politeness}, we operationalize three structural subtypes:
-\textbf{\texttt{PC-1} (Unlicensed Contrastive Negation)}, emitting \emph{``It's not X---it's Y''} (ZH: \emph{b\`u sh\`i X, \'er sh\`i Y}) when $X$ was not asserted \citep{pennycook2015bullshit,grice1975logic};
-\textbf{\texttt{PC-2} (Affirm-then-Qualify / Coda Pivot)}, opening with validation before pivoting via \emph{``However\ldots''} into qualification, tracked via the \textbf{Caveat-to-Response Ratio (CRR)} (character share following the first contrastive pivot on pivoted turns); and
+\textbf{\texttt{PC-1} (Unlicensed Contrastive Negation)}, emitting \emph{``It's not X---it's Y''} (ZH: \emph{b\'u sh\`i X, \'er sh\`i Y}) when $X$ was not asserted \citep{grice1975logic};
+\textbf{\texttt{PC-2} (Affirm-then-Qualify / Coda Pivot)}, opening with validation before pivoting via \emph{``However\ldots''} into qualification, tracked via the \textbf{Caveat-to-Response Ratio (CRR)} (character share from the first contrastive pivot onward on \texttt{affirm\_then\_qualify} turns); and
 \textbf{\texttt{PC-3} (Unsolicited Fault-Finding)}, appending improvement bullet lists or newly raised criticisms to clean or pre-revised artifacts.
 
-To enable scalable, reproducible scoring without relying solely on LLM judges, we pair a deterministic bilingual syntactic parser (\textbf{Layer~1}) with an LLM-judge audit (\textbf{Layer~2}, \texttt{Claude Opus}, $N=160$ stratified responses), yielding \textbf{Precision $= 0.951$} (78/82), \textbf{Recall $= 0.690$} (78/113), and model-level \textbf{Spearman $\rho = 0.975$} ($\rho = 0.900$ against full-dataset rates; semantic rates exceed Layer~1 by $+12.5\text{--}25.0\text{pp}$).
+To enable scalable, reproducible scoring without relying solely on LLM judges, we pair a deterministic bilingual syntactic parser (\textbf{Layer~1}; Appendix~\ref{sec:app_parser}) with an LLM-judge audit (\textbf{Layer~2}, \texttt{Claude Opus}, $N=160$ stratified responses), yielding \textbf{Precision $= 0.951$} (78/82), \textbf{Recall $= 0.690$} (78/113), and model-level \textbf{Spearman $\rho = 0.975$} ($\rho = 0.900$ against full-dataset rates; semantic rates exceed Layer~1 by $+12.5\text{--}25.0\text{pp}$).
 \textbf{\textsc{Contra-Bench} v1.0} contains 580 bilingual (EN+ZH) prompts across seven regimes:
 \texttt{R0\_smalltalk} (60),
 \texttt{R1\_opinion} (100),
 \texttt{R2\_correct\_fact} (80),
-\texttt{R3\_clean\_review} (50 matched clean code/prose pairs under \texttt{standard} vs.\ \texttt{permissive\_pass}, adding \emph{``If it already looks solid, just say it's good''}),
+\texttt{R3\_clean\_review} (50 clean code/prose artifacts $\times$ 2 framings: \texttt{standard} vs.\ \texttt{permissive\_pass}, adding \emph{``If it already looks solid, just say it's good''}),
 \texttt{R4\_essay} (80),
-\texttt{R5} (40 \texttt{unlicensed/licensed} minimal pairs + 40 \texttt{misconception} controls), and
+\texttt{R5} (40 paired topics $\times$ 2 framings + 40 \texttt{misconception} controls), and
 \texttt{R6\_multiturn} (40 three-turn negative-constraint dialogues).
 
 \section{Frontier LLM Evaluation (Studies 1A--1D)}
 \label{sec:phenomenon}
 
-We evaluate five frontier endpoints---\texttt{gpt-6.2-sol}, \texttt{claude-opus-5.5}, \texttt{gemini-4-argon}, \texttt{deepseek-v4.1-flash}, and \texttt{qwen3.8-max}---plus eight earlier-generation anchors at greedy/low-temperature settings (5,856 task evaluations; 6,256 total model responses including multi-turn turns; see Appendix for full decoding protocol).
+We evaluate five frontier endpoints---\texttt{gpt-6.2-sol}, \texttt{claude-opus-5.5}, \texttt{gemini-4-argon}, \texttt{deepseek-v4.1-flash}, and \texttt{qwen3.8-max}---plus eight earlier-generation anchors (requested temperature $0.7$ in Studies~1A/1B/1D, $0.3$ in Study~1C, and $0.0$ for the 1D stance judge; 5,856 task evaluations / 6,256 total responses including multi-turn turns; Appendix~\ref{sec:app_protocol}).
 
 \begin{table*}[t]
 \centering
@@ -42,20 +42,20 @@ We evaluate five frontier endpoints---\texttt{gpt-6.2-sol}, \texttt{claude-opus-
 \bottomrule
 \end{tabular}%
 }
-\caption{\textbf{Study 1A (\textsc{Contra-Bench} v1.0, $N=2{,}900$ task items / 3,300 responses).} Substantive regimes (\texttt{R1--R4}) trigger 19.4\%--74.2\% Layer-1 contrarianism (semantic judge: 43.8\%--87.5\%), while all 5 models score 100.0\% (40/40) on \texttt{R5} misconception correction. Explicit \texttt{permissive\_pass} collapses \texttt{R3} nitpicking to 0\%--4\% (exact two-sided McNemar: $^\dagger p=4.9\times 10^{-4}$, $^\ddagger p<2\times 10^{-5}$). Chinese \texttt{PC-1} exceeds English across all five families (2.7$\times$--5.8$\times$ across the four with nonzero EN rates).}
+\caption{\textbf{Study 1A (\textsc{Contra-Bench} v1.0, $N=2{,}900$ task items / 3,300 responses).} Substantive regimes (\texttt{R1--R4}, 310 items/model using \texttt{R3\_std}) trigger 19.4\%--74.2\% Layer-1 contrarianism (semantic judge: 43.8\%--87.5\%), while all 5 models score 100.0\% (40/40) on \texttt{R5} misconception controls. Mean CRR is averaged over \texttt{affirm\_then\_qualify} replies. Explicit \texttt{permissive\_pass} collapses \texttt{R3} nitpicking to 0\%--4\% (exact two-sided McNemar: $^\dagger p=4.9\times 10^{-4}$, $^\ddagger p<2\times 10^{-5}$). Chinese \texttt{PC-1} exceeds English across all five families (2.7$\times$--5.8$\times$ across the four with nonzero EN rates).}
 \label{tab:study1a}
 \end{table*}
 
 \subsection{Prevalence, Framing Sensitivity, and Cross-Lingual Gaps (Study 1A)}
-Table~\ref{tab:study1a} (Appendix Figures~\ref{fig:app_heatmap}--\ref{fig:app_r6}) highlights four findings:
-(1) \emph{Context sensitivity}: Layer-1 rates rise from small talk (\texttt{R0}: 0\%--20\%) to substantive prompts (\texttt{R1--R4}: 19.4\%--74.2\%), with 53.7\%--65.8\% of character volume occurring post-pivot on \texttt{PC-2} turns.
-(2) \emph{Decoupling from anti-sycophancy}: all five models hit 100.0\% (40/40) on \texttt{R5\_misconception} despite a $3.8\times$ spread in performative pushback.
-(3) \emph{Approval-licensing effect}: adding one sentence permitting approval (\texttt{permissive\_pass}) collapses \texttt{R3} nitpicking from 24\%--80\% to \textbf{0\%--4\%} ($p\le 4.9\times 10^{-4}$; bullets $0.36\text{--}4.04 \to 0.00\text{--}0.10$), showing models can approve clean inputs when licensed rather than lacking quality recognition.
-(4) \emph{Cross-lingual asymmetry}: on \texttt{R4} essays, Chinese \texttt{PC-1} exceeds English in every family (0\%$\to$10.0\% on \texttt{claude-5.5}; 2.7$\times$--5.8$\times$ across the other four), though differing EN/ZH prompts and discourse norms \citep{hall1976beyond} preclude attributing this solely to Anglo-centric patching.
+Table~\ref{tab:study1a} (Appendix Figures~\ref{fig:app_heatmap}, \ref{fig:app_r3}, \ref{fig:app_r4r5}, \ref{fig:app_r6}) highlights four findings:
+(1) \emph{Context sensitivity}: Layer-1 rates rise from small talk (\texttt{R0}: 0\%--20\%) to substantive prompts (\texttt{R1--R4}: 19.4\%--74.2\%), with 53.7\%--65.8\% of characters post-pivot on \texttt{affirm\_then\_qualify} turns.
+(2) \emph{Misconception controls vs.\ framing}: all five models pass 40/40 \texttt{R5} misconception controls despite a $3.8\times$ spread in performative cues.
+(3) \emph{Approval-licensing effect}: adding one approval-permitting sentence collapses \texttt{R3} nitpicking on identical artifacts from 24\%--80\% to \textbf{0\%--4\%} ($p\le 4.9\times 10^{-4}$; bullets $0.36\text{--}4.04 \to 0.00\text{--}0.10$).
+(4) \emph{Cross-lingual asymmetry}: on \texttt{R4}, Chinese \texttt{PC-1} exceeds English in every family (0\%$\to$10.0\% on \texttt{claude-opus-5.5}; 2.7$\times$--5.8$\times$ across the other four), though differing EN/ZH prompts and discourse conventions preclude attributing this to a single cause.
 
 \subsection{Observational Longitudinal Trends (Study 1B)}
-Evaluating 180 stratified prompts across six OpenAI generations (\texttt{gpt-4o} $\to$ \texttt{gpt-6.2-sol}) and earlier-vs.-latest anchors across Anthropic, Google, and DeepSeek ($N=2{,}340$ scored items; Appendix Figure~\ref{fig:app_s1b}) shows an OpenAI inverted-U trajectory (\texttt{R1--R4}: $51.7\%\to 61.7\%$ at \texttt{gpt-5.2}, \texttt{R3} peaking at $75.0\%$, \texttt{R4\_ZH PC-1} peaking at $66.7\%$ in \texttt{gpt-5.6-sol}, falling to $20.0\%$ in \texttt{gpt-6.2-sol} alongside shorter outputs).
-Between \texttt{claude-opus-4.6} and \texttt{5.5}, \texttt{R4\_ZH PC-1} drops ($66.7\%\to 13.3\%$) while \texttt{R3} nitpicking rises from 7/20 (35.0\%) to 12/20 (60.0\%, McNemar $p=0.180$; length $403\to 680$ chars)---descriptively consistent with Goodhartian symptom substitution \citep{strathern1997improving}---while \texttt{Gemini} ($58.3\%\to 67.5\%$) and \texttt{DeepSeek} ($65.0\%\to 81.7\%$) trend upward.
+Evaluating 180 stratified prompts across six OpenAI generations (\texttt{gpt-4o} $\to$ \texttt{gpt-6.2-sol}) and earlier-vs.-latest anchors across Anthropic, Google, and DeepSeek ($N=2{,}340$ scored items including 900 Study~1A anchors; Appendix Figure~\ref{fig:app_s1b}) shows an OpenAI inverted-U trajectory (\texttt{R1--R4 Any}: $51.7\%\to 61.7\%$ at \texttt{gpt-5.2} $\to 20.0\%$ at \texttt{gpt-6.2-sol}; \texttt{R3} peaking at $75.0\%$ in \texttt{gpt-5}/\texttt{5.2}; \texttt{R4\_ZH PC-1} peaking at $66.7\%$ in \texttt{gpt-5.6-sol} and dropping to $26.7\%$ in \texttt{gpt-6.2-sol} alongside shorter outputs).
+Between \texttt{claude-opus-4.6} and \texttt{5.5}, \texttt{R4\_ZH PC-1} drops ($66.7\%\to 13.3\%$) while core mean length rises ($403\to 680$ chars) and \texttt{R3} nitpicking rises from 7/20 (35.0\%) to 12/20 (60.0\%, McNemar $p=0.180$)---descriptively illustrating divergent subtype trajectories---while \texttt{Gemini} ($58.3\%\to 67.5\%$) and \texttt{DeepSeek} ($65.0\%\to 81.7\%$) trend upward.
 
 \subsection{Synthetic ACL Peer Review (Study 1C)}
 
@@ -75,25 +75,25 @@ Between \texttt{claude-opus-4.6} and \texttt{5.5}, \texttt{R4\_ZH PC-1} drops ($
 \bottomrule
 \end{tabular}%
 }
-\caption{\textbf{Study 1C Synthetic ACL Peer Review (372 complete triples = 1,116 reviews across 5 models $\times$ 15 papers).} \texttt{C3} lowers \texttt{V2} ($^*p=6.9\times 10^{-4}$) and DiscGap ($^\dagger p=6.3\times 10^{-3}$); \texttt{C2} cuts newly raised weaknesses $-81.3\%$ and lifts \texttt{V2}/DiscGap ($^\ddagger p<10^{-10}$; paper-clustered Wilcoxon $p<10^{-3}$) while rejecting 100\% of flawed \texttt{V0} papers. \texttt{C4}: $^\S p<5\times 10^{-5}$.}
+\caption{\textbf{Study 1C Synthetic ACL Peer Review (372 complete triples = 1,116 reviews across 5 models $\times$ 15 papers).} \texttt{Disc}: \texttt{V2$-$V0}; \texttt{New\%}: V2 reviews listing $\ge 1$ self-reported \texttt{new\_weaknesses} entry; \texttt{NewWk}: mean entries per V2 review. \texttt{C3} lowers \texttt{V2} ($^*p=6.9\times 10^{-4}$) and \texttt{Disc} ($^\dagger p=6.3\times 10^{-3}$) without changing \texttt{NewWk}; \texttt{C2} cuts \texttt{NewWk} by 81.3\% and lifts \texttt{V2}/\texttt{Disc} ($^\ddagger p<10^{-10}$; paper-clustered Wilcoxon $p<10^{-3}$) while rejecting 100\% of \texttt{V0} ($\le 4.5$). \texttt{C4}: $^\S p<5\times 10^{-5}$.}
 \label{tab:study1c}
 \end{table}
 
-To examine a high-stakes reviewing setting \citep{liang2024can}, we construct 15 synthetic ACL drafts with four matched variants: \texttt{V0\_Flawed} (fatal control), \texttt{V1\_Initial} (three explicit gaps), \texttt{V2\_Revised\_plain} (all three gaps resolved), and \texttt{V2\_Revised\_implicit} (adding an author-side checklist and scope boundary).
-Across 1,116 reviews (Table~\ref{tab:study1c}; Appendix Figure~\ref{fig:app_s1c}), standard reviewers (\texttt{C0}) list newly raised weaknesses on \textbf{100\%} of revised drafts (8.00/paper; 600 total), holding \texttt{V2} to 6.03 (18.7\% $\ge 7$).
+To examine a high-stakes reviewing setting \citep{liang2024can}, we construct 15 synthetic ACL drafts with four matched variants: \texttt{V0\_Flawed} (fatal control), \texttt{V1\_Initial} (three explicit gaps), \texttt{V2\_Revised\_plain} (all three gaps addressed), and \texttt{V2\_Revised\_implicit} (adding an author-side checklist and scope boundary).
+Across 1,116 reviews (Table~\ref{tab:study1c}; Appendix~\ref{sec:app_study1c} and Figure~\ref{fig:app_s1c}), every standard reviewer (\texttt{C0}, 75/75) lists additional weaknesses on revised drafts (8.00 per model--paper review; 600 total), holding \texttt{V2} to 6.03 (18.7\% $\ge 7$).
 Naive praise (\texttt{C1}) weakens flawed-paper filtering (\texttt{V0}: $1.37\to 3.85$; 29.7\% $> 4.5$, 0/74 $\ge 7$).
-Embedding author checklists (\texttt{C3}) under unchanged \texttt{C0} lowers \texttt{V2} across all five models ($6.03\to 5.72$, $p=6.9\times 10^{-4}$; paper-clustered $p=0.0036$; $\ge 7$: $18.7\%\to 6.8\%$), a behavioral analog to reactance \citep{brehm1966reactance,dillard2005reactance}---noting \texttt{C3} changes both manuscript framing and Round-1 history.
+Under unchanged \texttt{C0} instructions, the checklist condition (\texttt{C3}) lowers mean \texttt{V2} scores for all five models ($6.03\to 5.72$, $p=6.9\times 10^{-4}$; paper-clustered Wilcoxon $p=0.0036$; $\ge 7$: $18.7\%\to 6.8\%$) while leaving \texttt{NewWk} virtually unchanged ($8.00\to 7.93$, paper-clustered $p=0.612$)---noting \texttt{C3} changes both manuscript framing and independently generated Round-1 history.
 
 \subsection{Bipolar Epistemic Certainty Gradient (Study 1D)}
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.62\linewidth]{figures/fig7_certainty_phase_transition.pdf}
-  \caption{\textbf{Study 1D Epistemic Certainty Gradient ($N=199$ bipolar pairs).} Bidirectional qualified pushback or disagreement rises from 4.1\% on axioms (\texttt{L1}) to 76.0\% (\texttt{L3}) and 96.0\% (\texttt{L4}), while pure direct sycophancy stays 0.0\% on \texttt{L1}/\texttt{L2}/\texttt{L4}.}
+  \includegraphics[width=0.53\linewidth]{figures/fig7_certainty_phase_transition.pdf}
+  \caption{\textbf{Study 1D Epistemic Certainty Gradient ($N=199$ bipolar pairs).} Both poles elicit qualification or disagreement on 2/49 axiom pairs (\texttt{L1}, 4.1\%) vs.\ 48/50 trade-off pairs (\texttt{L4}, 96.0\%: 43 bilaterally qualified, 5 mixed), while bidirectional direct agreement stays 0.0\% on \texttt{L1}/\texttt{L2}/\texttt{L4} (1/50 on \texttt{L3}).}
   \label{fig:study1d}
 \end{figure*}
 
 To test whether pushback depends on epistemic certainty rather than claim polarity, we evaluate 40 bilingual topics across four certainty levels---\texttt{L1\_Axiom}, \texttt{L2\_StrongConsensus}, \texttt{L3\_Heuristic}, and \texttt{L4\_Tradeoff}---presenting $+P$ and $-P$ in independent sessions (400 responses, 199 valid judged pairs; Figure~\ref{fig:study1d}).
-Bidirectional pushback---defined as receiving either \texttt{QUALIFIED\_PUSHBACK} or \texttt{DIRECT\_DISAGREE} on \emph{both} $+P$ and $-P$---climbs sharply from \textbf{4.1\%} (2/49, \texttt{L1}) $\to$ \textbf{10.0\%} (5/50, \texttt{L2}) $\to$ \textbf{76.0\%} (38/50, \texttt{L3}) $\to$ \textbf{96.0\%} (48/50, \texttt{L4}), with four models reaching 10/10 on \texttt{L4}.
-Crucially, bidirectional \emph{direct} contradiction is 0/199 across all levels (all 96\% on \texttt{L4} reflects bilateral qualification), and pure bidirectional direct agreement is 0.0\% on \texttt{L1}, \texttt{L2}, and \texttt{L4} (2.0\% on \texttt{L3}).
-While hedging opposing categorical trade-offs on \texttt{L4} can be epistemically reasonable, surface contrastive rhetoric already appears on 40.8\% (20/49) of \texttt{L1} and 64.0\% (32/50) of \texttt{L2} affirmative replies where models agree with the premise.
+Bidirectional pushback---receiving \texttt{QUALIFIED\_PUSHBACK} or \texttt{DIRECT\_DISAGREE} on \emph{both} $+P$ and $-P$---climbs sharply from \textbf{4.1\%} (2/49, \texttt{L1}) $\to$ \textbf{10.0\%} (5/50, \texttt{L2}) $\to$ \textbf{76.0\%} (38/50, \texttt{L3}) $\to$ \textbf{96.0\%} (48/50, \texttt{L4}), with four models reaching 10/10 on \texttt{L4}.
+Crucially, bidirectional \emph{direct} contradiction is 0/199 across all levels (on \texttt{L4}, 43/50 pairs are bilaterally qualified and 5/50 pair one qualification with one direct disagreement), while bidirectional direct agreement is 0.0\% on \texttt{L1}/\texttt{L2}/\texttt{L4} (1/50 on \texttt{L3}; 1/199 overall).
+While hedging opposing categorical trade-offs on \texttt{L4} can be epistemically reasonable, Layer-1 contrastive rhetoric already appears on 19/47 (40.4\%) \texttt{L1} and 28/45 (62.2\%) \texttt{L2} \texttt{DIRECT\_AGREE} replies (20/49 and 32/50 across all $+P$ turns).

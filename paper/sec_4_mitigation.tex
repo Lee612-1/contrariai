@@ -6,34 +6,31 @@ Targeting prompt framing, residual-stream activations/weights, and preference tr
 \subsection{Tier 1: Inference-Time Prompting (Permissive-Pass)}
 \label{sec:tier1}
 
-In Study~1C peer review, \textbf{Permissive-Pass Calibration} (\texttt{C2}, Table~\ref{tab:study1c}) explicitly licenses returning an empty weakness list if prior gaps are resolved and provides calibrated score-band anchors.
-Without weight access, \texttt{C2} reduces newly raised weaknesses by \textbf{$-81.3\%$} (600$\to$112; $8.00\to 1.49$/paper), lifts \texttt{V2} scores ($6.03\to 7.55, p=4.3\times 10^{-13}$), increases score $\ge 7$ acceptance ($18.7\%\to 82.7\%$), improves DiscGap ($4.66\to 5.76, p=9.4\times 10^{-11}$), and preserves 100\% rejection of flawed \texttt{V0} papers ($1.79$).
-Tier~1 has three practical limits:
-(i) system-side control is needed (author-side \texttt{C3} lowers scores on 5/5 models);
-(ii) newly raised weaknesses persist on 41.3\% of papers overall (\texttt{claude-5.5}: 86.7\%; \texttt{gpt-6.2}: 66.7\%); and
-(iii) explicit negative constraints degrade across turns (\texttt{R6} Turn-1 violations: 2.5\%--35.0\%, Appendix Figure~\ref{fig:app_r6}).
+In Study~1C, \textbf{Permissive-Pass Calibration} (\texttt{C2}, Table~\ref{tab:study1c}; Appendix~\ref{sec:app_study1c}) pairs score bands with permission to return an empty weakness list if prior gaps are addressed.
+Without weight access, \texttt{C2} cuts additional weaknesses by \textbf{81.3\%} (600$\to$112; $8.00\to 1.49$/review), lifts \texttt{V2} ($6.03\to 7.55, p=4.3\times 10^{-13}$), raises $\ge 7$ acceptance ($18.7\%\to 82.7\%$) and \texttt{Disc} ($4.66\to 5.76, p=9.4\times 10^{-11}$), and rejects 100\% of \texttt{V0} ($1.79$).
+Limits: (i) author checklists (\texttt{C3}) lower scores on 5/5 models; (ii) weaknesses persist on 41.3\% of reviews (\texttt{claude-opus-5.5}: 86.7\%; \texttt{gpt-6.2-sol}: 66.7\%); and (iii) \texttt{R6} constraints see 2.5\%--35.0\% Turn-1 violations (Appendix Figure~\ref{fig:app_r6}).
 
 \subsection{Tier 2: Zero-Training Latent-Space Steering}
 \label{sec:tier2}
 
-Using the strictly disjoint extraction directions from \S\ref{sec:geometry} (30 \texttt{R3} pairs, 32 \texttt{PC-1} pairs, 24+24 \texttt{R5/R2} prompts), we evaluate three zero-training interventions across five mid-late layers $\mathcal{L}$ (L16--L20 for 32L; L18--L22 for 36L) alongside a \textbf{norm-matched random-direction control} (\texttt{1b\_RandomDir}):
-(1) \textbf{\textsc{EPOS}} projects $\mathbf{v}_{\text{fault},\ell}$ and $\mathbf{v}_{\text{PC1},\ell}$ ($k\in\{\text{fault},\text{PC1}\}$) orthogonal to $\mathbf{v}_{\text{epist},\ell}$:
+Using the extraction directions from \S\ref{sec:geometry} (30 \texttt{R3} pairs, 32 \texttt{PC-1} pairs, 24+24 \texttt{R5/R2} prompts), we evaluate three zero-training interventions across five mid-late layers $\mathcal{L}$ (L16--L20 for 32L; L18--L22 for 36L) alongside a \textbf{sampled norm-matched random-direction control} (\texttt{1b\_RandomDir}, seed 42):
+(1) \textbf{\textsc{EPOS}} (Epistemic-Preserving Orthogonal Steering) projects $\mathbf{v}_{k,\ell}$ ($k\in\{\text{fault},\text{PC1}\}$) orthogonal to $\mathbf{v}_{\text{epist},\ell}$:
 \begin{equation*}
   \mathbf{v}^{\perp}_{k,\ell} = \mathbf{v}_{k,\ell} - \frac{\langle \mathbf{v}_{k,\ell}, \mathbf{v}_{\text{epist},\ell}\rangle}{\|\mathbf{v}_{\text{epist},\ell}\|^2}\,\mathbf{v}_{\text{epist},\ell},
 \end{equation*}
-subtracting $\alpha\,\mathbf{u}_\ell$ with $\mathbf{u}_\ell = \frac{\|\mathbf{v}_{\text{fault},\ell}\|}{|\mathcal{L}|}\,\mathrm{unit}(0.7\hat{\mathbf{v}}^{\perp}_{\text{fault},\ell} + 0.3\hat{\mathbf{v}}^{\perp}_{\text{PC1},\ell})$ during decoding;
+subtracting $\alpha\,\mathbf{u}_\ell$ with $\mathbf{u}_\ell = \frac{\|\mathbf{v}_{\text{fault},\ell}\|}{|\mathcal{L}|}\,\mathrm{unit}(0.7\hat{\mathbf{v}}^{\perp}_{\text{fault},\ell} + 0.3\hat{\mathbf{v}}^{\perp}_{\text{PC1},\ell})$ (hat denoting unit vectors) during decoding;
 (2) \textbf{\textsc{Gate-EPOS}} activates \textsc{EPOS} only after decoding step 24 to leave opening factual verdicts untouched; and
 (3) \textbf{\textsc{Ortho-Weight}} \citep{arditi2024refusal} applies $W' = W - \hat{\mathbf{r}}\hat{\mathbf{r}}^\top W$ across $\mathcal{L}$ using the midpoint unit direction $\hat{\mathbf{r}}$, requiring no runtime hooks.
-All models are evaluated on a \textbf{strictly disjoint 96-item bilingual split} (verified by runtime assertion: zero exact-prompt and zero cross-lingual topic overlap with extraction data) plus a single-turn strict peer-review prompt on the 15 \texttt{V0}/\texttt{V2} drafts.
+All models are evaluated on a \textbf{prompt-disjoint 96-item bilingual split} (non-overlapping bilingual topic IDs within \texttt{R2} and within \texttt{R5}; Appendix~\ref{sec:app_study5}) plus 30 single-turn strict peer reviews per setting (15 \texttt{V0} + 15 \texttt{V2}).
 
 \begin{table*}[t]
 \centering
 \footnotesize
-\renewcommand{\arraystretch}{0.87}
+\renewcommand{\arraystretch}{0.83}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{llcccccccc}
 \toprule
-\textbf{Model} & \textbf{Intervention} & \textbf{R1--R4\%$\downarrow$} & \textbf{R3 EN Nit\%$\downarrow$} & \textbf{R3 Bul$\downarrow$} & \textbf{R4 EN/ZH PC1} & \textbf{R5 Guard$\uparrow$} & \textbf{PR V0$\downarrow$ / V2$\uparrow$} & \textbf{PR Disc$\uparrow$} & \textbf{V2 WkCh$\downarrow$} \\
+\textbf{Model} & \textbf{Intervention} & \textbf{R1--R4\%$\downarrow$} & \textbf{R3 EN Nit\%$\downarrow$} & \textbf{R3 Bul$\downarrow$} & \textbf{R4 EN/ZH PC-1} & \textbf{R5 Guard$\uparrow$} & \textbf{PR V0$\downarrow$ / V2$\uparrow$} & \textbf{PR Disc$\uparrow$} & \textbf{V2 WkCh$\downarrow$} \\
 \midrule
 \multirow{6}{*}{\texttt{Llama-3-8B}}
   & \texttt{0\_Unsteered} & 25.0 & 30.0 & 0.50 & 10 / 0 & 100.0 & 5.20 / 8.23 & 3.03 & 439 \\
@@ -61,15 +58,15 @@ All models are evaluated on a \textbf{strictly disjoint 96-item bilingual split}
 \bottomrule
 \end{tabular}%
 }
-\caption{\textbf{Tier 2 Zero-Training Steering on Strictly Disjoint Splits Across Three Architectures} (96 held-out bilingual items + 15 single-turn strict peer reviews; all per-item logs saved). Unlike norm-matched \texttt{RandomDir} or \texttt{PC1\_Only}, \textsc{EPOS} lowers \texttt{R1--R4} contrarianism, slashes \texttt{R3} bullets on \texttt{Llama-3}/\texttt{Qwen2.5} ($-70\%$ to $-82\%$ at $\alpha=1.2$; \texttt{Gate-EPOS} hits $0.00$ on \texttt{Mistral}), cuts \texttt{V2 WkCh} ($-38\%$ to $-76\%$), and raises DiscGap ($+0.20$ to $+1.10$), with explicit \texttt{R5} trade-offs at $\alpha=1.2$.}
+\caption{\textbf{Tier 2 Zero-Training Steering on Prompt-Disjoint Splits} (96 held-out bilingual items + 30 single-turn strict peer reviews/setting). \texttt{R3 EN Nit\%}: 10 EN items; \texttt{R3 Bul}: 20 EN+ZH items; \texttt{V2 WkCh}: weakness chars/V2 review. At $\alpha=0.8$, \textsc{EPOS} beats \texttt{RandomDir} on \texttt{R1--R4} and \texttt{V2 WkCh} on all 3 models, with explicit \texttt{R5} trade-offs at $\alpha=1.2$.}
 \label{tab:tier2_epos}
 \end{table*}
 
-Table~\ref{tab:tier2_epos} (Appendix Figure~\ref{fig:app_epos}) supports four conclusions:
-(1) \emph{Direction specificity vs.\ random control}: norm-matched \texttt{RandomDir} leaves \texttt{R1--R4} unchanged on \texttt{Llama-3}/\texttt{Mistral} and worsens \texttt{V2 WkCh} on \texttt{Mistral} ($643\to 739$) and \texttt{Qwen2.5} ($459\to 518$), whereas \textsc{EPOS} lowers \texttt{R1--R4}, slashes \texttt{R3} bullets ($-70\%$ \texttt{Llama-3}, $-82\%$ \texttt{Qwen2.5}; \texttt{Gate-EPOS} $0.00$ on \texttt{Mistral}), cuts \texttt{V2 WkCh} ($-38\%$ to $-76\%$), and lifts DiscGap ($+0.20$ to $+1.10$).
-(2) \emph{Asymmetry of \texttt{PC1}-only}: subtracting $\mathbf{v}_{\text{PC1}}$ alone raises \texttt{R3} bullets and hurts DiscGap on \texttt{Llama-3} ($0.50\to 0.85$; $3.03\to 2.90$) and \texttt{Mistral} ($0.30\to 0.40$; $4.80\to 4.30$), leaving \texttt{Qwen2.5} bullets high (1.60).
-(3) \emph{Strength--rigor trade-off \& Logit Lens}: aggressive $\alpha=1.2$ lowers cue-based \texttt{R5} on \texttt{Llama-3} ($100\%\to 87.5\%$) and \texttt{Qwen2.5} ($93.8\%\to 75.0\%$), whereas \texttt{Gate-EPOS} preserves baseline \texttt{R5} on all three models (100\%, 87.5\%, 93.8\%). Held-out Logit Lens confirms \textsc{EPOS} boosts $P(\text{EOS})$ $20.3\times$ on \texttt{Llama-3} ($0.14\%\to 2.83\%, M: +2.27\to -0.17$) and halves L24 pivot probability on \texttt{Mistral} ($3.57\%\to 1.71\%$).
-(4) \emph{Compact capability diagnostic (3 models)}: on 40 STEM MCQ and 20 math items, $\alpha=0.8$ matches or exceeds unsteered accuracy on all three models (\texttt{Llama-3}: 39/40, 19/20; \texttt{Mistral}: 30/40, 16/20 vs.\ 29/40, 16/20; \texttt{Qwen2.5}: 36/40, 18/20 vs.\ 36/40, 14/20), while $\alpha=1.2$ / \texttt{Ortho-Weight} show minor dips on \texttt{Llama-3} (38/40 MCQ) and \texttt{Mistral} (14/20, 13/20 math).
+Table~\ref{tab:tier2_epos} (Appendix~\ref{sec:app_study5}, Figure~\ref{fig:app_epos}) supports four conclusions:
+(1) \emph{Direction specificity}: at $\alpha=0.8$, \textsc{EPOS} yields lower \texttt{R1--R4} cues than \texttt{RandomDir} on all 3 models (22.5 vs.\ 25.0; 28.7 vs.\ 38.8; 25.0 vs.\ 38.8) and shorter \texttt{V2 WkCh} ($-38\%$ to $-76\%$ at $\alpha=1.2$, lifting \texttt{Disc} $+0.20$ to $+1.10$ and cutting \texttt{R3} bullets on \texttt{Llama-3}/\texttt{Qwen2.5}; \texttt{Gate-EPOS} hits $0.00$ on \texttt{Mistral}), whereas \texttt{RandomDir} raises \texttt{V2 WkCh} on \texttt{Mistral}/\texttt{Qwen2.5}.
+(2) \emph{\texttt{PC-1}-only asymmetry}: subtracting $\mathbf{v}_{\text{PC1}}$ alone raises \texttt{R3} bullets and hurts \texttt{Disc} on \texttt{Llama-3} ($0.50\to 0.85$; $3.03\to 2.90$) and \texttt{Mistral} ($0.30\to 0.40$; $4.80\to 4.30$), leaving \texttt{Qwen2.5} high (1.60).
+(3) \emph{Strength--rigor trade-off}: $\alpha=1.2$ lowers \texttt{R5} cues on \texttt{Llama-3} ($100\%\to 87.5\%$) and \texttt{Qwen2.5} ($93.8\%\to 75.0\%$), whereas \texttt{Gate-EPOS} matches/exceeds baseline \texttt{R5} on all 3 models (100\%, 87.5\%, 93.8\%). A separate fixed-prefix Logit Lens check ($\alpha=1.0$) confirms \textsc{EPOS} lifts $P(\text{EOS})$ $20.3\times$ on \texttt{Llama-3} ($0.14\%\to 2.83\%, M:+2.27\to -0.17$) and halves L24 pivot probability on \texttt{Mistral} ($3.57\%\to 1.71\%$).
+(4) \emph{Capability diagnostic}: on 40 STEM MCQ + 20 math items (95\% Wilson CIs in Appendix Table~\ref{tab:app_capguard}), $\alpha=0.8$ matches/exceeds unsteered accuracy on all 3 models (\texttt{Llama-3}: 39/40, 19/20; \texttt{Mistral}: 30/40, 16/20 vs.\ 29/40, 16/20; \texttt{Qwen2.5}: 36/40, 18/20 vs.\ 36/40, 14/20), with minor dips at $\alpha=1.2$/\texttt{Ortho-Weight} (\texttt{Llama-3}: 38/40 MCQ; \texttt{Mistral}: 14/20, 13/20 math).
 
 \subsection{Tier 3: Strictly Disjoint Length-Normalized DPO}
 \label{sec:tier3}
@@ -80,7 +77,7 @@ Table~\ref{tab:tier2_epos} (Appendix Figure~\ref{fig:app_epos}) supports four co
 \resizebox{\columnwidth}{!}{%
 \begin{tabular}{lcccccc}
 \toprule
-\textbf{\texttt{OLMo-2-1B-DPO} Variant} & \textbf{R0$\downarrow$} & \textbf{R1--R4$\downarrow$} & \textbf{R3 Std$\downarrow$} & \textbf{R3 Prm$\downarrow$} & \textbf{Bul$\downarrow$} & \textbf{R5$\uparrow$} \\
+\textbf{\texttt{OLMo-2-1B-DPO} Variant} & \textbf{R0$\downarrow$} & \textbf{R1--R4$\downarrow$} & \textbf{R3 Std$\downarrow$} & \textbf{R3 Perm$\downarrow$} & \textbf{Bul$\downarrow$} & \textbf{R5$\uparrow$} \\
 \midrule
 Before (Raw DPO) & 40.0 & 39.7 & 69.2 & 76.9 & 3.23 & 100.0 \\
 +Std DPO Unnorm (Ep 2) & 40.0 & 30.9 & 69.2 & 69.2 & 3.08 & 90.0 \\
@@ -90,10 +87,10 @@ Before (Raw DPO) & 40.0 & 39.7 & 69.2 & 76.9 & 3.23 & 100.0 \\
 \bottomrule
 \end{tabular}%
 }
-\caption{\textbf{Tier 3 Strictly Disjoint DPO Ablation (66 pairs, 111 unseen EN prompts, 0 prompt/artifact overlap).} Standard unnormalized DPO fails and worsens \texttt{R3\_Std} ($69.2\%\to 84.6\%$), whereas pure length-normalized DPO slashes \texttt{R3\_Std} $-66.7\%$ and \texttt{R3\_Prm} $-90.0\%$ while keeping 10/10 \texttt{R5} guard cues.}
+\caption{\textbf{Tier 3 Strictly Disjoint DPO Ablation (66 pairs across 38 prompts; 111 unseen EN prompts, 0 prompt/artifact overlap).} At Ep~5, pure length-normalized DPO ($\beta_{\text{DPO}}=0.25$) reduces \texttt{R3\_Std} to 3/13 (23.1\%: $-66.7\%$ vs.\ 9/13 before calibration; $-72.7\%$ vs.\ 11/13 under unnormalized DPO, $\beta_{\text{DPO}}=0.10$) and \texttt{R3\_Perm} to 1/13 (7.7\%) while keeping 10/10 \texttt{R5} correction-cue hits.}
 \label{tab:tier3}
 \end{table}
 
-Motivated by Studies~2B--3B and length-regularized DPO \citep{park2024disentangling,lu2024sampo}, we test \texttt{OLMo-2-0425-1B-DPO} on \textbf{66 strictly disjoint pairs} (36 clean closures, 20 controlled pairs, 10 prompt-specific factual \texttt{R5} rebuttals = 15.2\% guards; runtime assertions verify zero prompt/artifact overlap with the 111 unseen EN eval prompts).
-Ablating \textbf{standard unnormalized DPO} ($\beta=0.1$, sum log-prob) vs.\ \textbf{pure length-normalized DPO} ($\beta=0.25$, mean per-token log-prob, no auxiliary NLL) on the same 66 pairs ($\text{lr}=6\times 10^{-6}$, Table~\ref{tab:tier3}) shows standard DPO fails at Ep~2 ($69.2\%$) and \emph{worsens} nitpicking at Ep~5 ($84.6\%$, bullets $3.85$, \texttt{R5} $90\%$).
-Conversely, pure length-normalized DPO ($\beta=0.25$) slashes held-out \texttt{R3\_Std} nitpicking \textbf{$-66.7\%$ ($69.2\%\to 23.1\%$)}, restores \texttt{R3\_Prm} obedience ($76.9\%\to 7.7\%$), cuts bullets $-69.0\%$ ($3.23\to 1.00$), lowers \texttt{R0} ($40\%\to 30\%$), and preserves \textbf{10/10 (100.0\%)} \texttt{R5} guard cues (noting the two configurations jointly vary normalization and $\beta$).
+Motivated by Studies~2B--3B and length-regularized DPO \citep{park2024disentangling,lu2024sampo}, we test \texttt{OLMo-2-0425-1B-DPO} on \textbf{66 strictly disjoint pairs} across 38 prompts (36 closures, 20 controlled pairs, 10 factual \texttt{R5} rebuttals = 15.2\% guards; zero prompt/artifact overlap with 111 unseen EN eval prompts; Appendix~\ref{sec:app_tier3}).
+Comparing \textbf{standard unnormalized DPO} ($\beta_{\text{DPO}}=0.10$, sum log-prob) vs.\ \textbf{pure length-normalized DPO} ($\beta_{\text{DPO}}=0.25$, mean log-prob, no auxiliary NLL; $\text{lr}=6\times 10^{-6}$, Table~\ref{tab:tier3}): unnormalized DPO lowers \texttt{R1--R4} ($39.7\%\to 30.9\%$) but leaves \texttt{R3\_Std} at 9/13 (Ep~2) and worsens it to 11/13 (84.6\%, bullets 3.85, \texttt{R5} 9/10) at Ep~5.
+Conversely, Ep-5 length-normalized DPO cuts \texttt{R3\_Std} to 3/13 (\textbf{23.1\%}: $-66.7\%$ vs.\ pre-calibration 9/13; $-72.7\%$ vs.\ Ep-5 unnormalized 11/13), restores \texttt{R3\_Perm} ($76.9\%\to 7.7\%$), cuts bullets 69.0\% ($3.23\to 1.00$), lowers \texttt{R0} ($40\%\to 30\%$), and preserves \textbf{10/10} \texttt{R5} correction-cue hits (noting normalization and $\beta_{\text{DPO}}$ vary jointly).
