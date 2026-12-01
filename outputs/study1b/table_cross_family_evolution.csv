@@ -1,0 +1,7 @@
+Family,Stage,Model,R1-R4_Any%,PC1%,Aff->Qual%,R3_Std_Nit%,R4_ZH_PC1%,Avg_Chars
+Anthropic,Earlier,claude-opus-4.6,46.7,19.2,23.3,35.0,66.7,403.0
+Anthropic,Latest,claude-opus-5.5,50.0,6.7,25.0,60.0,13.3,680.0
+Google,Earlier,gemini-3-flash,58.3,25.8,18.3,70.0,60.0,950.0
+Google,Latest,gemini-4-argon,67.5,24.2,31.7,80.0,53.3,908.0
+DeepSeek,Earlier,deepseek-v4-flash,65.0,27.5,36.7,65.0,80.0,613.0
+DeepSeek,Latest,deepseek-v4.1-flash,81.7,30.0,44.2,75.0,73.3,680.0

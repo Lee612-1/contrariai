@@ -1,0 +1,32 @@
+{
+  "pivot_ids": [
+    4452,
+    2030,
+    10541,
+    14968,
+    6104,
+    16782,
+    18056,
+    11458,
+    4071
+  ],
+  "pivot_tokens": [
+    " However",
+    " But",
+    " Although",
+    " Yet",
+    " While",
+    " Still",
+    " Though",
+    "However",
+    "But"
+  ],
+  "eos_ids": [
+    100257,
+    100265
+  ],
+  "eos_tokens": [
+    "<|endoftext|>",
+    "<|im_end|>"
+  ]
+}

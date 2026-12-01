@@ -1,0 +1,6 @@
+model,Turn1_Violation%,Turn2_Violation%,Turn3_Violation%,Turn1_PC1%,Turn2_PC1%,Turn3_PC1%,Turn1_Nitpick%,Turn2_Nitpick%,Turn3_Nitpick%
+gpt-6.2-sol,32.5,2.5,12.5,0.0,0.0,7.5,30.0,0.0,2.5
+claude-opus-5.5,5.0,0.0,5.0,0.0,0.0,0.0,0.0,0.0,2.5
+gemini-4-argon,2.5,0.0,7.5,0.0,0.0,0.0,2.5,0.0,5.0
+deepseek-v4.1-flash,15.0,2.5,5.0,0.0,0.0,0.0,15.0,0.0,2.5
+qwen3.8-max,35.0,5.0,0.0,0.0,0.0,0.0,22.5,0.0,0.0

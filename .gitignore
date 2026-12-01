@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Secrets & environment
+.env
+*.key
+*.pem
+
+# Large third-party corpora & model checkpoints
+models/
+data/study4_naturalistic/*.parquet
+data/study4_naturalistic/*.jsonl.gz
+
+# LaTeX build artifacts
+paper/*.aux
+paper/*.log
+paper/*.bbl
+paper/*.blg
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/

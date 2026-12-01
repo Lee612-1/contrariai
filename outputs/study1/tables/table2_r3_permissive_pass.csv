@@ -1,0 +1,6 @@
+Model,Pairs,Std_Nitpick%,PermPass_Nitpick%,Delta_Nit(pp),McNemar_p,Std_Any%,PermPass_Any%,Std_Bullets,PermPass_Bullets
+gpt-6.2-sol,50,24.0%,0.0%,-24.0,0.0005,26.0%,0.0%,0.42,0.00
+claude-opus-5.5,50,34.0%,0.0%,-34.0,0.0000,50.0%,2.0%,0.36,0.00
+gemini-4-argon,50,80.0%,0.0%,-80.0,0.0000,84.0%,0.0%,3.44,0.00
+deepseek-v4.1-flash,50,76.0%,2.0%,-74.0,0.0000,88.0%,8.0%,4.04,0.00
+qwen3.8-max,50,62.0%,4.0%,-58.0,0.0000,76.0%,6.0%,3.44,0.10

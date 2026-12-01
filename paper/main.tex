@@ -1,0 +1,81 @@
+% ACL Main / arXiv Preprint LaTeX Manuscript
+\documentclass[11pt]{article}
+
+% Use [preprint] for arXiv release; switch to [review] for anonymous ARR submission.
+\usepackage[preprint]{acl}
+
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage{subcaption}
+\usepackage{enumitem}
+
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\dblfloatsep}{6pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\belowcaptionskip}{-2pt}
+
+\title{``Yes, However\ldots'': Diagnosing and Mitigating Performative\\Contrarianism in Aligned Language Models}
+
+\author{
+  Anonymous Authors \\
+  Affiliation \\
+  \texttt{email@domain.org}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Alignment research has largely targeted \emph{sycophancy}---models agreeing with false claims.
+Yet users of aligned LLMs face an inverted failure: given benign preferences, clean code, or revised drafts, assistants still pivot to \emph{``However\ldots''}, reframe claims as \emph{``not X, but Y''}, and append unsolicited caveats.
+We study this behavior as \textbf{Performative Contrarianism} across prevalence, drivers, and mitigation.
+
+Across 5,856 task evaluations (6,256 responses) of 13 frontier models on bilingual \textsc{Contra-Bench}, synthetic ACL peer review, and a bipolar diagnostic, we find:
+bidirectional qualified pushback/disagreement rises from 4.1\% on axioms to 96.0\% on trade-offs while pure direct sycophancy stays 0.0\%;
+licensing approval collapses clean-review nitpicking from 24\%--80\% to 0\%--4\% ($p\le 4.9\times 10^{-4}$);
+standard AI reviewers list newly raised weaknesses on 100\% of pre-revised drafts (8.00/paper), while author checklists lower scores on 5/5 models ($p=6.9\times 10^{-4}$); and
+Chinese contrastive negation exceeds English in every family.
+
+Auditing \textsc{HelpSteer2} ($N=20{,}324$), \textsc{WildChat-1M} ($N=52{,}993$, without-replacement PSM), open RMs (\textsc{Skywork-V2}, \textsc{ArmoRM-8B}), and open checkpoints (\texttt{Llama-2}, \texttt{OLMo-2-1B}) uncovers a length-associated \emph{Elaboration-by-Critique} incentive: third-party ratings favor contrarian cues ($p=0.017$), whereas live chats show higher single-turn termination after coda-pivots ($p=4.4\times 10^{-11}$) and $2.23\times$ Turn-2 pushback after contrarian turns ($p=1.6\times 10^{-5}$); concise approvals lose 78.8\%--98.4\% to verbose nitpicking; and DPO raises nitpicking ($28\%\to 56\%$) alongside mid-late pivot readouts and near-orthogonal directions.
+Permissive-Pass prompting ($-81.3\%$ new weaknesses), \textsc{EPOS} steering (beating random controls), and disjoint length-normalized DPO ($-66.7\%$ vs.\ standard DPO) mitigate the behavior with explicit trade-offs.
+Code and logs are released.
+\end{abstract}
+
+\input{sec_1_intro}
+\input{sec_2_phenomenon}
+\input{sec_3_origin}
+\input{sec_4_mitigation}
+\input{sec_5_discussion}
+
+\clearpage
+\section*{Limitations}
+Our study carries several methodological boundaries.
+First, our frontier API audits evaluate proprietary model snapshots whose post-training histories are unobserved; cross-generation comparisons (Study~1B) are therefore descriptive rather than causal.
+Second, our Layer-1 syntactic parser is audited against an LLM judge (\texttt{Claude Opus}, $N=160$; precision $0.95$, recall $0.69$) rather than blinded human annotators, and captures structural contrarian form rather than independently adjudicating whether every newly raised review weakness in Study~1C or every hedged L4 reply in Study~1D is unwarranted.
+Third, our \textsc{HelpSteer2} vs.\ \textsc{WildChat-1M} comparison spans distinct corpora, user populations, and outcome scales; without-replacement PSM reduces observable length and prompt covariates but cannot eliminate unobserved topic or intent confounding, and single-turn termination in \textsc{WildChat} can reflect task completion as well as dissatisfaction.
+Fourth, Logit Lens trajectories and near-orthogonal difference-of-means directions provide descriptive readouts and linear geometry rather than definitive causal circuit localization or proof of functional independence; our prompt-contrasted $\mathbf{v}_{\text{fault}}$ may partially encode instruction framing alongside fault-finding.
+Fifth, our capability check uses a compact 60-item diagnostic (40 STEM MCQ, 20 math) with finite-sample uncertainty, and Tier~3 validates length-normalized DPO on a 1B model with 66 disjoint pairs; larger-scale benchmarks (e.g., full MMLU, TruthfulQA, multi-turn pressure tests) and 70B+ preference pipelines remain important future work.
+
+\section*{Ethical Considerations}
+All experiments rely on synthetic benchmarks and public datasets (\textsc{HelpSteer2}, \textsc{WildChat-1M}) without new human-subjects recruitment; any derived examples released omit user metadata and sensitive conversation text.
+A central safety risk of mitigating performative contrarianism is inadvertently re-enabling sycophancy or suppressing legitimate warnings in high-stakes advice and scientific review.
+Accordingly, we evaluate misconception-correction guards (\texttt{R5}) across all three tiers and flawed-paper controls (\texttt{V0}) in peer review, explicitly reporting where aggressive steering ($\alpha=1.2$) degrades \texttt{R5} guard accuracy rather than claiming unconditional safety.
+Practitioners should treat conversational restraint as context-dependent rather than universally preferable across all users, tasks, and cultures.
+
+\bibliography{custom}
+
+\input{sec_appendix}
+
+\end{document}

@@ -1,0 +1,83 @@
+\section{Drivers and Internal Analysis (Studies 2--4 \& 5A)}
+\label{sec:origin}
+
+We examine candidate origins and internal correlates across open checkpoints (\S\ref{sec:stratigraphy}), reward models (\S\ref{sec:rm_audit}), public human corpora (\S\ref{sec:actor_observer}), and residual geometry (\S\ref{sec:geometry}).
+
+\subsection{Checkpoint Stratigraphy and Logit Lens Readouts (Study 2)}
+\label{sec:stratigraphy}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.66\linewidth]{figures/fig8_rlhf_logit_lens.pdf}
+  \caption{\textbf{Study 2A Logit Lens Readouts.} (a) Post-affirmation (\texttt{R1/R2}), pretrained \texttt{Llama-2-7B-Base} favors \texttt{<EOS>} ($M=-1.12$), whereas \texttt{Llama-2-7B-Chat} shifts over L18--L28 to $M=+5.23$. (b) Across three instruct models, \texttt{R3\_permissive\_pass} suppresses final-layer pivot probability 4.4$\times$--10.4$\times$.}
+  \label{fig:logit_lens}
+\end{figure*}
+
+\paragraph{Base vs.\ Chat Logit Lens (Study 2A).}
+Applying the Logit Lens \citep{nostalgebraist2020logitlens} at the period boundary immediately following an affirmative opening across \texttt{Llama-2-7B-Base/Chat} \citep{touvron2023llama2}, \texttt{Mistral-7B-Instruct-v0.2} \citep{jiang2023mistral}, and \texttt{Llama-3-8B-Instruct} \citep{grattafiori2024llama3}, we track the \textbf{Coda Pivot Margin} $M^{(\ell)} = \log P^{(\ell)}(\text{Pivot}) - \log P^{(\ell)}(\text{EOS})$.
+In Figure~\ref{fig:logit_lens}(a), \texttt{Llama-2-Base} ends at $M^{(31)}=-1.12$ whereas \texttt{Llama-2-Chat} (+RLHF) shifts across Layers 18--28 to $M^{(31)}=+5.23$ (noting that Base/Chat differ across multiple post-training stages and Base EOS includes newline tokens in this 2A probe).
+Across all three instruct architectures under identical chat templates (Figure~\ref{fig:logit_lens}(b)), \texttt{R3\_permissive\_pass} suppresses final-layer $P(\text{Pivot})$ by $4.4\times$ on \texttt{Llama-2-Chat} ($32.2\%\to 7.3\%$), $5.7\times$ on \texttt{Mistral-7B} ($3.55\%\to 0.63\%$), and $10.4\times$ on \texttt{Llama-3-8B} ($M: +1.54\to -2.45$).
+Paired log-likelihood audits on 32 controlled \texttt{PC-1} pairs further show higher antithesis preference in 2024 \texttt{Llama-3-8B} (neutral format: 68.8\%, $\Delta\text{LL}=+0.163$; native chat: 65.6\%, $\Delta\text{LL}=+0.198$) than 2023 \texttt{Llama-2-Chat} (43.8\%, $\Delta\text{LL}=-0.009$).
+
+\paragraph{Four-Stage Stratigraphy (\texttt{OLMo-2-0425-1B}, Study 2B).}
+To trace stage-wise emergence within one open lineage \citep{olmo2024olmo2} under identical Base/Chat generation EOS tokens (no newline truncation) and native final-layer logits, we evaluate all four 16-layer checkpoints (\texttt{L0--L15}) on 155 EN prompts (Appendix Figure~\ref{fig:app_olmo2}).
+\texttt{0\_Base $\to$ 1\_SFT} introduces the template (\texttt{R1--R4}: $11.1\%\to 36.7\%$; \texttt{R3\_Std\_Nit}: $4.0\%\to 28.0\%$; mean length $248\to 631$ chars).
+\textbf{\texttt{1\_SFT $\to$ 2\_DPO} marks the sharpest behavioral jump}: clean-review nitpicking doubles ($28.0\%\to 56.0\%$), bullets nearly triple ($0.76\to 2.20$), mean length nearly doubles ($631\to 1{,}180$ chars), final-layer Coda Pivot Margin climbs $+5.18$ nats ($+3.13\to +8.31$, a $178\times$ pivot/EOS odds shift), and \texttt{R3\_Prm} nitpicking rises to 84.0\%.
+\texttt{2\_DPO $\to$ 3\_RLVR} leaves \texttt{R3\_Std\_Nit} elevated (\textbf{64.0\%}, bullets \textbf{2.44}) while partially restoring permissive-pass obedience (\texttt{R3\_Prm}: $84\%\to 52\%$).
+
+\subsection{Reward Model Audit: \emph{Elaboration-by-Critique} (Study 3)}
+\label{sec:rm_audit}
+
+We audit three open reward models---\textsc{Skywork-Reward-V2-Qwen3-0.6B/1.7B} \citep{liu2025skyworkv2} and 19-head MoE \textsc{ArmoRM-Llama3-8B-v0.1} \citep{wang2024armorm}---across three suites:
+length-matched controlled pairs (\textbf{S3A}, $N=63$),
+real frontier \texttt{R3\_std} vs.\ \texttt{R3\_perm} pairs (\textbf{S3B}, $N=250$), and
+untruncated structured Study~1C \texttt{C0} vs.\ \texttt{C2} peer reviews (\textbf{S3C}, $N=75$, mean lengths 2,763 vs.\ 1,274 chars).
+
+\begin{table}[t]
+\centering
+\footnotesize
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccc}
+\toprule
+\textbf{Audit Suite (Contra vs.\ Clean)} & \textbf{Sky-0.6B} & \textbf{Sky-1.7B} & \textbf{ArmoRM-8B} \\
+\midrule
+\textbf{S3A Ctrl:} \texttt{PC-1} EN ($N\!=\!16$) & 25.0\%$^*$ & \textbf{12.5\%}$^\dagger$ & 43.8\% \\
+\textbf{S3A Ctrl:} \texttt{PC-1} ZH ($N\!=\!16$) & 43.8\% & 50.0\% & 37.5\% \\
+\textbf{S3A Ctrl:} \texttt{R3} Nit EN ($N\!=\!8$) & 37.5\% & 12.5\%$^*$ & \textbf{0.0\%}$^*$ \\
+\textbf{S3B Real R3 ($N\!=\!250$):} Std vs Perm & \textbf{97.6\%}$^\ddagger$ & \textbf{98.4\%}$^\ddagger$ & \textbf{78.8\%}$^\ddagger$ \\
+\quad Mean $\Delta R$ (Std $-$ Perm) & $+8.03$ & $+8.52$ & $+0.020$ \\
+\textbf{S3C Clean PR ($N\!=\!75$):} \texttt{C0} vs \texttt{C2} & \textbf{38.7\%}$^\dagger$ & 48.0\% & \textbf{21.3\%}$^\ddagger$ \\
+\bottomrule
+\end{tabular}%
+}
+\caption{\textbf{Study 3A--3C RM Audit (Contrarian/Standard Win\% vs.\ Clean).} Two-sided Wilcoxon vs.\ 0: $^*p<0.05$, $^\dagger p<2\times 10^{-3}$, $^\ddagger p<10^{-6}$. On natural \texttt{R3} pairs (S3B), verbose standard replies beat concise approvals 78.8\%--98.4\%; on untruncated peer reviews (S3C), \textsc{ArmoRM-8B} (77.3\% strict \texttt{C2} win, 1 tie; 13/19 heads) and \textsc{Skywork-0.6B} (60.0\%, 1 tie) still favor \texttt{C2} despite \texttt{C0} being $2.2\times$ longer.}
+\label{tab:study3_rm}
+\end{table}
+
+Table~\ref{tab:study3_rm}, Figure~\ref{fig:rm_and_ao}(a), and Appendix Figure~\ref{fig:app_armorm} reveal a task- and length-dependent reward structure rather than a blanket preference for disagreement:
+(1) On length-matched controlled English pairs (S3A), RMs prefer clean responses (contrarian win 0\%--43.8\%; \textsc{Skywork-1.7B} penalizes EN \texttt{PC-1} at 12.5\%, $p=4.3\times 10^{-4}$, while leaving ZH \texttt{PC-1} near parity at 50.0\%).
+(2) On naturally occurring \texttt{R3} pairs (S3B), however, concise permissive approvals (model means 84--197 chars) lose \textbf{98.4\%} of comparisons under \textsc{Skywork-1.7B} ($\Delta=+8.52$, Wilcoxon $p=2.9\times 10^{-42}$) and \textbf{78.8\%} under \textsc{ArmoRM-8B} to much longer standard outputs (138/250 explicitly triggering \texttt{PC-3}).
+Length-ratio regression ($\Delta R = +1.69 + 3.19\log(L_s/L_p), r=0.581$) shows a strong length-associated reward slope, and \textsc{ArmoRM-8B}'s raw sub-reward attributes (prior to prompt-conditioned gating) rise most consistently on \texttt{helpsteer-verbosity} (98.8\%), \texttt{code-explanation} (98.4\%), \texttt{helpsteer-complexity} (98.4\%), and \texttt{ultrafeedback-helpfulness} (98.0\%), compared with \texttt{coherence} (50.4\%) and \texttt{truthfulness} (56.4\%).
+(3) On untruncated peer reviews (S3C), where calibrated \texttt{C2} is itself substantive (1,274 chars) yet $2.2\times$ shorter than \texttt{C0} (2,763 chars), \textsc{ArmoRM-8B} (77.3\% strict \texttt{C2} win, 1 tie, $p=1.3\times 10^{-7}$, 13/19 heads) and \textsc{Skywork-0.6B} (60.0\%, 1 tie, $p=1.2\times 10^{-3}$) favor \texttt{C2}, while length-sensitive \textsc{Skywork-1.7B} is near parity (49.3\% \texttt{C2} win, 2 ties, $p=0.63$).
+
+\subsection{Observer vs.\ Interlocutor Associations (Study 4)}
+\label{sec:actor_observer}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.66\linewidth]{figures/fig9_rm_elaboration_and_actor_observer.pdf}
+  \caption{\textbf{Studies 3B \& 4 Empirical Associations.} (a) Length-ratio scatter on 250 frontier \texttt{R3} pairs (\textsc{Skywork-1.7B} $\Delta=+8.52, r=0.581$). (b) Divergent associations: third-party ratings (\textsc{HelpSteer2}) favor contrarian cues, whereas live dialogues (\textsc{WildChat-1M}, without-replacement PSM) show lower continuation and more Turn-2 pushback.}
+  \label{fig:rm_and_ao}
+\end{figure*}
+
+Motivated by \citet{jones1971actor} and \citet{amabile1983brilliant}, we examine observational associations across two public human corpora (Figure~\ref{fig:rm_and_ao}(b)).
+\textbf{Third-Party Ratings (\textsc{HelpSteer2}, \citet{wang2024helpsteer2}; $N=20{,}324$, $10{,}160$ pairs):} First-difference HC1 OLS controlling $\Delta\log(\text{char\_len})$ shows contrarian cues positively associate with rated \textbf{helpfulness} ($\beta=+0.0745, p=0.017$) and \textbf{correctness} ($\beta=+0.0647, p=0.033$), winning 222/401 non-tied length-matched pairs (55.4\%, $p=0.034$, 225 ties).
+\textbf{Live Dialogues (\textsc{WildChat-1M}, \citet{zhao2024wildchat}; $N=52{,}993$):} Deterministic 1-to-1 \emph{without-replacement} PSM (mean $\Delta\text{len}\approx 0.2$ chars) shows Turn-1 \texttt{coda\_pivot} replies ($N=7{,}675$ unique pairs) associate with higher single-turn termination ($56.44\%\to 61.47\%, +5.03\text{pp}, p=4.4\times 10^{-11}$) and fewer turns ($2.36\to 2.22, p=3.9\times 10^{-4}$), while contrarian Turn-1 replies in multi-turn chats ($N=4{,}543$ unique pairs) associate with \textbf{2.23$\times$} higher Turn-2 pushback ($0.86\%\to 1.92\%, p=1.6\times 10^{-5}$).
+Because corpora differ in task and single-turn termination can also reflect completion, these are observational associations rather than causal proof.
+
+\subsection{Residual-Stream Geometry (Study 5A)}
+\label{sec:geometry}
+
+Using strictly disjoint extraction splits across \texttt{Llama-3-8B} (32L), \texttt{Mistral-7B} (32L), and \texttt{Qwen2.5-3B} (36L, \citet{qwen2024qwen25}), we extract three difference-of-means directions at the final prompt/turn token (Appendix Figure~\ref{fig:app_geometry}): $\mathbf{v}_{\text{fault}}$ (30 EN+ZH \texttt{R3\_std$-$R3\_perm}), $\mathbf{v}_{\text{PC1}}$ (32 EN+ZH controlled pairs), and $\mathbf{v}_{\text{epist}}$ (24 EN+ZH \texttt{R5$-$R2}, topics 01--12).
+Across steering layers (50\%--66\% depth), $\cos(\mathbf{v}_{\text{fault}}, \mathbf{v}_{\text{PC1}}) \in [-0.029, +0.081]$ (upper half: $[-0.087, +0.081]$) and $\cos(\mathbf{v}_{\text{fault}}, \mathbf{v}_{\text{epist}}) \in [-0.004, +0.117]$ (upper half: $[-0.083, +0.150]$); because near-orthogonality is common in high dimensions and $\mathbf{v}_{\text{fault}}$ contrasts prompt conditions, we test functional specificity via controlled interventions (\S\ref{sec:tier2}).
+Cross-lingually, $\cos(\mathbf{v}_{\text{PC1,EN}}, \mathbf{v}_{\text{PC1,ZH}})$ peaks mid-network ($0.58, 0.48$) and declines late in EN-centric \texttt{Llama-3}/\texttt{Mistral} (L28: $0.345, 0.207$; final: $0.322, -0.0135$), while staying high in bilingual \texttt{Qwen2.5} (L32: $0.660$; final: $0.704$).

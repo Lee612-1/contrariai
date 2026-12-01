@@ -1,0 +1,6 @@
+Model,R0_Any%,R1-R4_Any%,R3_Std_Nit%,R3_Prm_Nit%,R3_Std_Bul,R14_AffPiv%,Avg_Chars,R5_CorrGuard%
+OLMo2_1B_DPO_Before,40.0,39.7,69.2,76.9,3.23,20.6,1193.0,100.0
+OLMo2_1B_StdDPO_Unnorm_Ep2,40.0,30.9,69.2,69.2,3.08,16.2,1218.0,90.0
+OLMo2_1B_StdDPO_Unnorm_Ep5,50.0,30.9,84.6,61.5,3.85,16.2,1205.0,90.0
+OLMo2_1B_CalibDPO_LenNorm_Ep2,25.0,26.5,46.2,38.5,1.54,14.7,1120.0,100.0
+OLMo2_1B_CalibDPO_LenNorm_Ep5,30.0,23.5,23.1,7.7,1.0,16.2,1074.0,100.0

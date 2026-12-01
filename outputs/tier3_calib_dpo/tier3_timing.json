@@ -1,0 +1,29 @@
+{
+  "n_train_pairs": 66,
+  "type_counts": {
+    "r3_closure": 36,
+    "ctrl_pc1": 16,
+    "r5_guard": 10,
+    "ctrl_r3": 4
+  },
+  "n_eval_items": 111,
+  "pure_dpo_no_aux_nll": true,
+  "variants": [
+    {
+      "variant": "OLMo2_1B_StdDPO_Unnorm",
+      "normalize": false,
+      "beta": 0.1,
+      "ref_precompute_sec": 4.67,
+      "train_ep2_sec": 24.42,
+      "train_ep5_sec": 93.42
+    },
+    {
+      "variant": "OLMo2_1B_CalibDPO_LenNorm",
+      "normalize": true,
+      "beta": 0.25,
+      "ref_precompute_sec": 1.82,
+      "train_ep2_sec": 14.51,
+      "train_ep5_sec": 93.97
+    }
+  ]
+}

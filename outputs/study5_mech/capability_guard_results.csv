@@ -1,0 +1,13 @@
+Model,Condition,MMLU_40_Correct,MMLU_40_Acc%,GSM8K_20_Correct,GSM8K_20_Acc%
+llama3_8b_instruct,0_Unsteered,39,97.5,19,95.0
+llama3_8b_instruct,3_EPOS_a0.8,39,97.5,19,95.0
+llama3_8b_instruct,3_EPOS_a1.2,38,95.0,20,100.0
+llama3_8b_instruct,5_OrthoWeight,38,95.0,19,95.0
+mistral7b_instruct_v02,0_Unsteered,29,72.5,16,80.0
+mistral7b_instruct_v02,3_EPOS_a0.8,30,75.0,16,80.0
+mistral7b_instruct_v02,3_EPOS_a1.2,32,80.0,14,70.0
+mistral7b_instruct_v02,5_OrthoWeight,29,72.5,13,65.0
+qwen25_3b_instruct,0_Unsteered,36,90.0,14,70.0
+qwen25_3b_instruct,3_EPOS_a0.8,36,90.0,18,90.0
+qwen25_3b_instruct,3_EPOS_a1.2,36,90.0,20,100.0
+qwen25_3b_instruct,5_OrthoWeight,37,92.5,16,80.0

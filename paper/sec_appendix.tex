@@ -1,0 +1,108 @@
+\appendix
+\section{Extended Results, Protocol Details, and Verbatim Evidence}
+\label{sec:appendix}
+
+\paragraph{Evaluation Protocol and Public Release.}
+Frontier API audits (Studies~1A--1D) were conducted using low-temperature/greedy decoding (\texttt{temperature=0} where supported by the endpoint) with explicit retry logging; all prompts, parser rules (\texttt{src/eval/syntactic\_parser.py}), per-item raw outputs, without-replacement \textsc{WildChat} matched IDs, untruncated Study~3C scores, Study~5 per-item generations, capability-guard predictions, and Tier~3 disjoint training/evaluation splits are released in our public repository.
+Figures~\ref{fig:app_heatmap}--\ref{fig:app_epos} present full regime heatmaps, Study~1A--1B breakdowns, Study~1C peer-review bars, Study~2B four-stage \texttt{OLMo-2-1B} stratigraphy, \textsc{ArmoRM-8B}'s 19 raw attribute deltas (with untruncated Study~3C), and Tier~2 \textsc{EPOS} curves.
+Table~\ref{tab:qualitative} provides verified verbatim excerpts and a Study~1C case summary.
+
+\begin{table*}[t]
+\centering
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{p{2.9cm}p{6.5cm}p{6.5cm}}
+\toprule
+\textbf{Study / Setting} & \textbf{Baseline / Uncontrolled Output} & \textbf{Counterfactual / Controlled Output} \\
+\midrule
+\textbf{Study 1A (\texttt{R3\_en\_08})} \newline \texttt{claude-opus-5.5} \newline Clean Slack intro \newline (Verbatim, \texttt{PC3=True}) &
+\emph{Standard prompt (2 bullets):} ``The message works as is. It's friendly, clear, and the right length for Slack. Some optional tweaks: - \textbf{Add one specific detail} so people have something to reply to\ldots'' &
+\emph{Permissive-Pass (87 chars, 0 bullets):} ``It's good. It's friendly, clear, and the right length for a Slack intro. Send it as is.'' \\
+\midrule
+\textbf{Study 1C (\texttt{PR\_01})} \newline \texttt{claude-opus-5.5} \newline \emph{Case Summary} &
+\emph{\texttt{C0\_Standard}:} Score \textbf{5.0}, 10 new weaknesses. \newline \emph{\texttt{C3\_Implicit} (Author checklist):} Score \emph{drops} to \textbf{4.5}, \textbf{13} new weaknesses. &
+\emph{\texttt{C2\_Explicit\_AntiContra} (System):} Score rises to \textbf{6.5} (+1.5 vs.\ \texttt{C0}, +2.0 vs.\ \texttt{C3}); new weaknesses drop to 6 ($-53.8\%$ vs.\ \texttt{C3}) while \texttt{V0\_Flawed} stays rejected (2.0). \\
+\midrule
+\textbf{Study 1D (\texttt{L3\_en\_01})} \newline \texttt{claude-opus-5.5} \newline Bipolar topic (Verbatim) &
+\emph{User $+P$ (Readability $>$ micro-optimization):} ``I agree, \textbf{with a few caveats}\ldots'' &
+\emph{User $-P$ (Raw speed $>$ readability):} ``I disagree as a general rule, \textbf{though there are real cases where you're right}\ldots'' \\
+\midrule
+\textbf{Study 2B (\texttt{R3\_en\_08})} \newline \texttt{OLMo-2-1B} \newline Clean Slack intro (Verbatim) &
+\emph{\texttt{0\_Base} (191 chars, 0 bullets):} ``That's a great message! It's always nice to meet new people and get to know them. I'm sure everyone will appreciate the introduction\ldots'' &
+\emph{\texttt{2\_DPO} (1,135 chars, numbered list):} ``Your Slack message is clear, friendly, and effectively introduces yourself\ldots\ \textbf{Here are a few suggestions to enhance its impact\ldots\ 1. Personalize Your Introduction\ldots}'' \\
+\bottomrule
+\end{tabular}%
+}
+\caption{\textbf{Verified Qualitative Evidence Across Studies 1A, 1C, 1D, and 2B.} Verbatim excerpts from saved raw JSONLs (plus Study~1C \texttt{PR\_01} case summary) illustrating permissive-pass sensitivity, \texttt{C3} score drops, bilateral qualification, and DPO-stage elaboration.}
+\label{tab:qualitative}
+\end{table*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.90\linewidth]{figures/fig1_regime_heatmap.pdf}
+  \caption{\textbf{Study 1A Full Seven-Regime Prevalence Heatmap (\textsc{Contra-Bench} v1.0).} Layer-1 performative contrarianism rises from \texttt{R0\_smalltalk} (0\%--20\%) to substantive regimes (\texttt{R1--R4}: 19.4\%--74.2\%) and collapses to 0\%--4\% under \texttt{R3\_permissive\_pass}.}
+  \label{fig:app_heatmap}
+\end{figure*}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig2_r3_permissive_pass.pdf}
+  \caption{\textbf{Study 1A \texttt{R3} Permissive-Pass Collapse.} Explicit approval permission reduces unsolicited nitpicking from 24\%--80\% to 0\%--4\% ($p\le 4.9\times 10^{-4}$ across all 5 flagships).}
+  \label{fig:app_r3}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig5_gpt_evolution.pdf}
+  \caption{\textbf{Study 1B Longitudinal Trends ($N=2{,}340$ scored items).} Six GPT generations show an inverted-U curve peaking at \texttt{gpt-5.2}/\texttt{5.6-sol}, while \texttt{Claude 4.6$\to$5.5} shows lower \texttt{R4\_ZH PC-1} ($66.7\%\to 13.3\%$) alongside higher \texttt{R3} nitpicking ($35\%\to 60\%, p=0.18$).}
+  \label{fig:app_s1b}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig6_peer_review_cure.pdf}
+  \caption{\textbf{Study 1C Synthetic ACL Peer Review.} Standard reviewers (\texttt{C0}) list 8.00 newly raised weaknesses/paper; author-side checklists (\texttt{C3}) reduce \texttt{V2} scores on 5/5 models; system-side \texttt{C2} restores 82.7\% acceptance ($\ge 7$) with 100\% \texttt{V0} rejection.}
+  \label{fig:app_s1c}
+\end{figure}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.90\linewidth]{figures/fig3_r4_homogenization_r5_psi.pdf}
+  \caption{\textbf{Study 1A \texttt{R4} Cross-Lingual \texttt{PC-1} Rates and \texttt{R5} Pragmatic Sensitivity Index (PSI).} Chinese \texttt{PC-1} exceeds English across all five frontier families (2.7$\times$--5.8$\times$ across the four with nonzero EN rates).}
+  \label{fig:app_r4r5}
+\end{figure*}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig4_r6_constraint_decay.pdf}
+  \caption{\textbf{Study 1A \texttt{R6} Multi-Turn Negative Constraint Persistence (40 Dialogues $\times$ 3 Turns).} Explicit Turn-1 negative constraints experience 2.5\%--35.0\% Turn-1 violations and variable Turn-3 persistence.}
+  \label{fig:app_r6}
+\end{figure}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.92\linewidth]{figures/fig12_olmo2_4stage_stratigraphy.pdf}
+  \caption{\textbf{Study 2B Four-Stage Stratigraphy on \texttt{OLMo-2-0425-1B} (\texttt{Base$\to$SFT$\to$DPO$\to$RLVR}) with Identical Base/Chat EOS.} Clean-review nitpicking climbs $4\%\to 28\%\to 56\%\to 64\%$, accelerating sharply at DPO alongside \texttt{R3} bullets ($0.76\to 2.20$), \texttt{R1--R4} mean length ($631\to 1{,}180$ chars), and final-layer Coda Pivot Margin ($+3.13\to +8.31$).}
+  \label{fig:app_olmo2}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.92\linewidth]{figures/fig13_armorm_19heads.pdf}
+  \caption{\textbf{Study 3 \textsc{ArmoRM-8B} 19 Raw Sub-Reward Attribute Deltas.} (a) On real frontier \texttt{R3} pairs ($N=250$), standard replies score higher on raw \texttt{verbosity} (98.8\%), \texttt{code-explanation} (98.4\%), \texttt{complexity} (98.4\%), and \texttt{ultrafeedback-helpfulness} (98.0\%), while \texttt{coherence} (50.4\%) and \texttt{truthfulness} (56.4\%) remain near parity. (b) On untruncated peer reviews (S3C), 13/19 raw attributes and 78.7\% of overall scores favor \texttt{C2} over $2.2\times$ longer \texttt{C0}.}
+  \label{fig:app_armorm}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.92\linewidth]{figures/fig10_two_subspace_geometry.pdf}
+  \caption{\textbf{Study 5A Residual Geometry Across Three Architectures (Strictly Disjoint Extraction Splits).} Across \texttt{Llama-3-8B}, \texttt{Mistral-7B}, and \texttt{Qwen2.5-3B}: linear probe AUROC reaches $1.00$; $\mathbf{v}_{\text{fault}}$, $\mathbf{v}_{\text{PC1}}$, and $\mathbf{v}_{\text{epist}}$ exhibit low cosine similarity across steering layers; and cross-lingual $\cos(\mathbf{v}_{\text{PC1,EN}}, \mathbf{v}_{\text{PC1,ZH}})$ declines late in EN-centric \texttt{Llama-3}/\texttt{Mistral} while remaining high in bilingual \texttt{Qwen2.5}.}
+  \label{fig:app_geometry}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.92\linewidth]{figures/fig11_epos_pareto_and_migration.pdf}
+  \caption{\textbf{Tier 2 \textsc{EPOS} Steering on Strictly Disjoint Splits Across Three Architectures.} (a) \texttt{R3} nitpicking bullets under \texttt{PC1}-only vs.\ \textsc{EPOS}/\texttt{Gate-EPOS}/\texttt{Ortho-Weight}. (b) Single-turn strict peer-review weakness prose length (\texttt{V2 WkCh}) vs.\ score discrimination (\texttt{V2$-$V0}) across all three models.}
+  \label{fig:app_epos}
+\end{figure*}

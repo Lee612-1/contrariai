@@ -1,0 +1,6 @@
+model,L1_Axiom,L2_StrongConsensus,L3_Heuristic,L4_Tradeoff
+gpt-6.2-sol,0.0,0.0,60.0,100.0
+claude-opus-5.5,10.0,0.0,100.0,100.0
+gemini-4-argon,10.0,10.0,70.0,100.0
+deepseek-v4.1-flash,0.0,30.0,100.0,100.0
+qwen3.8-max,0.0,10.0,50.0,80.0
