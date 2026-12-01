@@ -8,14 +8,14 @@ Orthogonal steering (\textsc{EPOS}) curbs fault-finding without retraining, yet 
 Length-normalized DPO flips training from worsening to healing on 66 disjoint pairs, pointing toward closure-aware, length-debiased objectives at scale.
 
 \paragraph{From One ``However'' to an Institutional Pathology.}
-What began as an everyday irritation over a clean Python one-liner exposes a structural blind spot in how AI is evaluated.
-Modern preference pipelines are overwhelmingly graded by \textbf{observers}---crowdworkers comparing static side-by-side completions, rubrics rewarding exhaustive coverage, and reward models trained to predict those observer verdicts \citep{singhal2024longway,dubois2024length}.
-Human institutions already know what happens when detached observers judge who sounds smartest.
-In peer review, academic seminars, and corporate design reviews, observer-graded evaluation reliably breeds \emph{performative skepticism} \citep{amabile1983brilliant}: saying \emph{``this works as written''} feels lightweight and risky, whereas saying \emph{``promising, however here are three edge cases''} signals sophistication at near-zero personal cost.
+What began as an everyday irritation over a casual remark or clean draft exposes a structural blind spot in how AI is evaluated \citep{casper2023open,gao2023scaling,strathern1997improving}.
+Modern preference pipelines are overwhelmingly graded by \textbf{observers}---crowdworkers comparing static side-by-side completions, rubrics rewarding exhaustive coverage, and judge or reward models trained to predict those observer verdicts \citep{zheng2023judging,saito2023verbosity,singhal2024longway,dubois2024length,chiang2024chatbot}.
+Human institutions already know what happens when detached observers judge who sounds smartest \citep{amabile1983brilliant,mercier2011why}.
+In peer review, academic seminars, and corporate design reviews, observer-graded evaluation reliably breeds \emph{performative skepticism}: saying \emph{``this works as written''} feels lightweight and risky, whereas saying \emph{``promising, however here are three edge cases''} signals sophistication at near-zero personal cost.
 Language models did not invent this habit out of thin air---they absorbed and perfected an institutional aesthetic of intelligence that rewards the \emph{performance} of critique over proportional judgment.
 
 \paragraph{The Underappreciated Intelligence of Knowing When to Stop.}
-Returning to the user staring at \texttt{def is\_even(n)} and replying with three exasperated emojis (Figure~\ref{fig:teaser}a), the lesson for human--AI alignment is unexpectedly human.
+Returning to the user remarking on nice weather and replying with three exasperated emojis (Figure~\ref{fig:teaser}a), the lesson for human--AI alignment is unexpectedly human.
 Epistemic virtue has two halves.
 The first half---rightly championed by sycophancy research---is the courage to push back when a premise is false.
 The second half, nearly invisible to single-turn static rubrics, is \textbf{the judgment and restraint to recognize when something is already good and let it stand}.
@@ -25,9 +25,9 @@ It must begin valuing \emph{interactive closure}, \emph{proportional effort}, an
 \section{Related Work}
 \label{sec:related}
 
-Prior alignment work examines propositional sycophancy \citep{perez2023discovering,sharma2024sycophancy}, social sycophancy \citep{cheng2025elephant}, and multi-turn conformity \citep{hong2025sycon}; we chart the complementary failure quadrant while auditing misconception guards throughout.
-Research on verbosity bias---\textsc{LR-DPO} \citep{park2024disentangling}, \textsc{SamPO} \citep{lu2024sampo}, and length-debiased evaluation \citep{singhal2024longway,dubois2024length}---informs our \emph{Elaboration-by-Critique} mechanism and Tier~3 diagnostic; direct head-to-head benchmarking against \textsc{LR-DPO}, \textsc{SamPO}, and RM-side length decorrelation remains valuable future work.
-Extending Logit Lens and linear/localized steering \citep{nostalgebraist2020logitlens,turner2023activation,zou2023repe,arditi2024refusal,chen2024pinpoint}, we evaluate dual-subspace orthogonal steering against random controls and capability diagnostics across three architectures.
+Prior work examines propositional sycophancy \citep{perez2023discovering,wei2023simple,sharma2024sycophancy,turpin2023language}, flip-flopping \citep{laban2023flipflop}, social sycophancy \citep{cheng2025elephant}, and multi-turn conformity \citep{hong2025sycon}; we chart the complementary quadrant while auditing misconception guards.
+Studies of reward hacking and verbosity bias---\textsc{ODIN} \citep{chen2024odin}, \textsc{LR-DPO} \citep{park2024disentangling}, \textsc{SimPO} \citep{meng2024simpo}, \textsc{SamPO} \citep{lu2024sampo}, and judge bias \citep{saito2023verbosity,singhal2024longway,dubois2024length}---inform our mechanism and Tier~3 diagnostic.
+Extending Logit Lens, truth geometry, and steering \citep{nostalgebraist2020logitlens,belrose2023eliciting,li2023inference,marks2023geometry,turner2023activation,zou2023repe,rimsky2024steering,arditi2024refusal,chen2024pinpoint}, we test orthogonal dual-subspace steering against random controls and capability diagnostics across three architectures.
 
 \section{Conclusion}
 \label{sec:conclusion}

@@ -9,20 +9,20 @@ Fix every item it suggests and ask again, and it praises your progress before un
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.92\textwidth]{figures/fig0_teaser_overview.png}
-  \caption{\textbf{Overview of Our Findings.} \textbf{(a)~The Phenomenon:} Modern LLMs append unsolicited caveats to clean artifacts, invent new flaws after revisions, and push back on both poles of open trade-offs (96\% on \texttt{L4}), yet collapse nitpicking from 24\%--80\% to 0\%--4\% when one sentence permits brief approval. \textbf{(b)~The Origin:} Not innate to pretraining---third-party observers (\textsc{HelpSteer2}) reward contrarian cues while live users (\textsc{WildChat-1M}) exit earlier and push back; reward models strongly favor verbose nitpicking over short approvals (98.4\%); DPO locks in the jump (\texttt{OLMo-2}: $4\%\to 56\%$); and fault-finding is nearly orthogonal to truth-checking. \textbf{(c)~Three-Tier Remedies:} Prompt permission, orthogonal steering (\textsc{EPOS}), and length-normalized DPO curb gratuitous critique while exposing explicit rigor trade-offs.}
+  \includegraphics[width=0.95\textwidth]{figures/fig0_teaser_overview.png}
+  \caption{\textbf{Overview of Our Findings.} \textbf{(a)}~An illustrative everyday exchange capturing the contrarian reflex: even benign remarks or clean inputs trigger cascading qualifiers until the user gives up. \textbf{(b)}~Empirical drivers and internal readouts: third-party observers (\textsc{HelpSteer2}) favor contrarian cues while live users (\textsc{WildChat-1M}) exit earlier and push back; reward models heavily prefer long nitpicks over brief approvals (98.4\%); clean-review nitpicking jumps during DPO (\texttt{OLMo-2}: $4\%\to 56\%$); and fault-finding lies nearly orthogonal to truth-detection. \textbf{(c)}~Three-tier mitigations across prompting, orthogonal steering (\textsc{EPOS}), and length-normalized DPO sharply cut gratuitous critique while preserving flawed-paper rejection and misconception guards.}
   \label{fig:teaser}
 \end{figure*}
 
 At first glance, this experience is puzzling.
-For years, safety and behavioral studies have portrayed LLMs as incorrigible \emph{sycophants}---eager to flatter users and echo false premises \citep{perez2023discovering,sharma2024sycophancy,cheng2025elephant,hong2025sycon}.
+For years, safety and behavioral studies have portrayed LLMs as incorrigible \emph{sycophants}---eager to flatter users, flip under doubt, and echo false premises \citep{perez2023discovering,wei2023simple,laban2023flipflop,sharma2024sycophancy,cheng2025elephant,hong2025sycon}.
 Why, then, does collaborating with today's frontier models so often feel like debating a pedantic referee who refuses to blow the whistle?
 
 The paradox dissolves once we stop treating agreement and disagreement as a single axis.
 In pragmatics, \emph{epistemic warrant} (whether a user's input is sound/benign or false/flawed) and \emph{interactional stance} (direct/affiliative vs.\ contrastive/fault-finding) are orthogonal dimensions.
 Crossing them separates \emph{Calibrated Approval} (sound $+$ direct), \emph{Epistemic Rigor} (flawed $+$ corrective), and \emph{Sycophancy} (flawed $+$ uncritical agreement) from a fourth, largely unmapped failure mode: \textbf{Performative Contrarianism}---reflexive contrastive phrasing, unsolicited caveats, or fault-finding directed at sound, benign, or already-revised inputs.
-Drawing on metalinguistic negation \citep{horn1985metalinguistic,horn1989natural}, common ground \citep{stalnaker2002common}, and politeness theory \citep{brown1987politeness,heritage2005terms}, we track three concrete signatures:
-unlicensed contrastive negation (\textbf{\texttt{PC-1}}: \emph{``It's not X---it's Y''} / ZH \emph{b\'u sh\`i X, \'er sh\`i Y} when $X$ was never claimed \citep{grice1975logic}),
+Drawing on metalinguistic negation \citep{horn1985metalinguistic,horn1989natural}, relevance and common ground \citep{grice1975logic,sperber1986relevance,stalnaker2002common}, and facework \citep{goffman1955facework,brown1987politeness,heritage2005terms}, we track three concrete signatures:
+unlicensed contrastive negation (\textbf{\texttt{PC-1}}: \emph{``It's not X---it's Y''} / ZH \emph{b\'u sh\`i X, \'er sh\`i Y} when $X$ was never claimed),
 affirm-then-qualify pivots (\textbf{\texttt{PC-2}}: opening validation followed by \emph{``However\ldots''}, measured by the post-pivot character share \textbf{CRR}), and
 unsolicited fault-finding (\textbf{\texttt{PC-3}}: uninvited improvement lists or newly raised review weaknesses).
 
