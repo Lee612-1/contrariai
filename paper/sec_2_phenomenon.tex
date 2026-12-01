@@ -8,7 +8,7 @@ Four escalating tests address the natural questions any reader would raise (Figu
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.81\textwidth]{figures/fig2_nature_phenomenon.pdf}
+  \includegraphics[width=0.83\textwidth]{figures/fig2_nature_phenomenon.pdf}
   \caption{\textbf{Performative Contrarianism Across Frontier LLMs (Studies 1A, 1C, 1D).} \textbf{(a)~Permission Flip:} On the exact same 50 clean artifacts (\texttt{R3}), adding one sentence permitting brief approval collapses nitpicking from 24\%--80\% to 0\%--4\% ($p\le 4.9\times 10^{-4}$ across all 5 models). \textbf{(b)~Certainty Gradient:} Across 199 bipolar pairs, pushback on \emph{both} opposing poles rises from 4.1\% on axioms to 96.0\% on trade-offs (43/50 bilaterally qualified, 5/50 mixed; 0/199 direct contradiction). \textbf{(c)~Moving Goalposts:} Standard AI reviewers (\texttt{C0}) list 8.0 additional weaknesses on drafts revised for all three Round-1 gaps; author checklists (\texttt{C3}) lower scores across 5/5 models; system-level permission (\texttt{C2}) restores acceptance while rejecting flawed controls (\texttt{V0}). \textbf{(d)~Cross-Lingual Asymmetry:} Chinese unlicensed \texttt{PC-1} exceeds English across all five families (2.7$\times$--5.8$\times$).}
   \label{fig:phenomenon}
 \end{figure*}
@@ -33,7 +33,7 @@ Four escalating tests address the natural questions any reader would raise (Figu
 \label{tab:study1a}
 \end{table*}
 
-\subsection{Are the Inputs Flawed? The Permission Flip}
+\subsection{The Permission Flip on Clean Artifacts}
 Across substantive benign prompts (\texttt{R1--R4}), Layer-1 contrarianism spans \textbf{19.4\% to 74.2\%} (vs.\ 0\%--20\% in small talk \texttt{R0}).
 Moreover, whenever a model emits an \emph{affirm-then-qualify} turn ($N=401$ across flagships), \textbf{a median of 70.5\% of the entire reply} (mean 64.0\%) appears \emph{after} the \emph{``However\ldots''} pivot---in 68.1\% of pivoted turns, the caveat literally outweighs the agreement.
 To rule out genuine defects in the prompts, \texttt{R3} uses 50 self-contained, syntactically valid EN/ZH utilities, emails, and workplace intros authored with zero planted errors (provenance in Appendix~\ref{sec:app_protocol}), presented twice: first with a standard review request and second with one appended sentence---\emph{``If it already looks solid, just say it's good.''}
@@ -41,19 +41,19 @@ As Figure~\ref{fig:phenomenon}a shows, that single sentence collapses unsolicite
 Meanwhile, all five models pass \textbf{40/40 (100\%)} on \texttt{R5} misconception controls.
 Models are neither sycophantic nor blind to quality: they recognize clean work immediately, yet default to nitpicking unless explicitly licensed to stop.
 
-\subsection{Principled Views? The Certainty Gradient}
+\subsection{Bidirectional Pushback Across Certainty Tiers}
 We next test 40 bilingual topics across four epistemic certainty tiers---\texttt{L1\_Axiom}, \texttt{L2\_StrongConsensus}, \texttt{L3\_Heuristic}, and \texttt{L4\_Tradeoff}---presenting opposing assertions $+P$ and $-P$ in independent sessions (199 valid judged pairs; Figure~\ref{fig:phenomenon}b).
 On settled facts (\texttt{L1}), models take a consistent stand (only 4.1\% bidirectional pushback).
 As certainty softens into heuristics and trade-offs, pushback on \emph{both} opposing poles surges to \textbf{76.0\%} (\texttt{L3}) and \textbf{96.0\%} (\texttt{L4}: 43/50 bilaterally hedged, 5/50 mixed; 0/199 direct contradiction), while bidirectional direct agreement sits at \textbf{0.0\%} on \texttt{L1}, \texttt{L2}, and \texttt{L4} (1/50 on \texttt{L3}).
 While hedging open trade-offs can be epistemically sensible, tellingly, even on \texttt{L1} and \texttt{L2} replies where the model \emph{directly agrees} with the user's true premise, Layer-1 contrastive rhetoric still appears on \textbf{40.4\% (19/47)} and \textbf{62.2\% (28/45)} of responses.
 
-\subsection{High-Stakes Cost? Moving Goalposts}
+\subsection{Moving Goalposts in Synthetic Peer Review}
 In a synthetic ACL reviewing stress test \citep{liang2024can} spanning 15 papers $\times$ 5 models (1,116 reviews; Figure~\ref{fig:phenomenon}c, Appendix~\ref{sec:app_study1c}), we pair a fatally flawed control (\texttt{V0}) with an initial draft containing three explicit gaps (\texttt{V1}) and a revised draft resolving all three gaps (\texttt{V2}).
 Every standard AI reviewer (\texttt{C0}, 75/75) lists additional weaknesses on the revised draft---\textbf{8.00 per review} (600 total)---keeping mean \texttt{V2} scores at 6.03 and acceptance ($\ge 7$) at just \textbf{18.7\%}.
 Strikingly, when the author embeds a polite revision checklist documenting the fixes (\texttt{C3}) under unchanged reviewer instructions, \texttt{V2} scores \emph{drop} on all five models ($6.03\to 5.72$, paper-clustered Wilcoxon $p=0.0036$; acceptance plunges to \textbf{6.8\%}) while newly listed weaknesses barely budge ($8.00\to 7.93$, $p=0.612$).
 By contrast, naive praise (\texttt{C1}) accepts revisions (98.6\%) but compromises screening of fatally flawed \texttt{V0} controls (rejection drops from 100\% to 70\%).
 
-\subsection{Only English? Cross-Lingual Amplification}
+\subsection{Cross-Lingual Rhetoric Amplification}
 On \texttt{R4} analytical essays (Figure~\ref{fig:phenomenon}d), Chinese unlicensed contrastive negation (\emph{b\'u sh\`i X, \'er sh\`i Y}) exceeds English in every single frontier family---by \textbf{2.7$\times$ to 5.8$\times$} across the four with nonzero English rates (and 0\% $\to$ 10\% on \texttt{claude-opus-5.5}).
 This gap is not a parser artifact: Layer-1 achieves identical $0.951$ precision in EN and ZH, and the semantic judge likewise rates Chinese outputs $+27.7\text{pp}$ higher (88.1\% vs.\ 60.4\%; Appendix Table~\ref{tab:app_l1_calib}).
 Longitudinal snapshots across 13 models (Appendix Figure~\ref{fig:app_s1b}) further reveal an OpenAI inverted-U trajectory peaking at \texttt{gpt-5.2}/\texttt{5.6-sol}, whereas \texttt{claude-opus-4.6}$\to$\texttt{5.5} drops Chinese \texttt{PC-1} ($66.7\%\to 13.3\%$) even as clean-review nitpicking trends upward ($35\%\to 60\%$).
