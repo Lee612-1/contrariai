@@ -137,9 +137,9 @@ def build_fig2_phenomenon() -> None:
     ax.set_ylabel("Paired Sessions (%)")
     ax.legend(loc="upper left", frameon=True, facecolor="white", edgecolor="#E2E8F0")
 
-    # --- (c) Synthetic ACL Peer Review (Study 1C) ---
+    # --- (c) Synthetic ACL Peer Review Moving Goalposts (Study 1C) ---
     ax = axes[1, 0]
-    style_ax(ax, "c", "Synthetic Peer Review: Revised Drafts & Checklists")
+    style_ax(ax, "c", "Peer Review: Moving Goalposts & Checklist Drop")
     df1c = pd.read_csv(OUT / "study1c/study1c_scored.csv")
     conds = ["C0_Standard", "C3_Implicit_InPaper", "C1_Naive_Praise", "C2_Explicit_AntiContra"]
     clabs = ["Standard\n(C0)", "Author\nChecklist (C3)", "Naive\nPraise (C1)", "Permissive\nSystem (C2)"]
@@ -231,9 +231,9 @@ def build_fig3_mechanism() -> None:
     h2, l2 = ax2.get_legend_handles_labels()
     ax.legend(h1 + h2, l1 + l2, loc="upper left", frameon=True, facecolor="white", edgecolor="#E2E8F0")
 
-    # --- (b) Observer vs Interlocutor Associations ---
+    # --- (b) Audience Paradox (HelpSteer2 Observer vs WildChat Interlocutor) ---
     ax = axes[0, 1]
-    style_ax(ax, "b", "Observer vs. Interlocutor Associations")
+    style_ax(ax, "b", "Audience Paradox: Observer vs. Live User")
     ols = pd.read_csv(OUT / "study4_actor_observer/helpsteer2_within_prompt_ols.csv").set_index("dimension")
     s4 = json.loads((OUT / "study4_actor_observer/wildchat_deep_psm.json").read_text())
 
@@ -273,9 +273,9 @@ def build_fig3_mechanism() -> None:
     ax.text(0.02, 0.93, "Observers reward cues (+)", transform=ax.transAxes, fontsize=7.6, fontweight="bold", color=TEAL)
     ax.text(0.02, 0.06, "Live chats show exit & pushback (−)", transform=ax.transAxes, fontsize=7.6, fontweight="bold", color=CORAL, ha="left")
 
-    # --- (c) RM Length-Reward Association (Skywork-1.7B, N=250) ---
+    # --- (c) RM Elaboration-by-Critique (Skywork-1.7B, N=250) ---
     ax = axes[1, 0]
-    style_ax(ax, "c", "Length-Reward Association on Clean Reviews (Skywork-1.7B)")
+    style_ax(ax, "c", "Elaboration-by-Critique (Skywork-1.7B)")
     df3b = pd.read_csv(OUT / "study3_rm/real_r3_audit_Skywork-Reward-V2-Qwen3-1.7B.csv")
     lr = np.log(df3b["len_ratio"].clip(lower=0.25))
     dr = df3b["delta"]
