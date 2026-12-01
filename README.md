@@ -1,18 +1,18 @@
-# "Yes, However...": Diagnosing and Mitigating Performative Contrarianism in Aligned Language Models
+# The Reflex to Correct: Why Language Models Cannot Let a Good Answer Stand
 
 [![Paper PDF](https://img.shields.io/badge/Paper-ACL%208--Page%20PDF-b31b1b.svg)](paper/main.pdf)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](requirements.txt)
 
 <p align="center">
-  <img src="assets/fig0_teaser_overview.png" alt="Overview: Phenomenon, Observed Drivers & Geometry, and Three-Tier Mitigation" width="100%"/>
+  <img src="assets/fig0_teaser_overview.png" alt="Overview: The Phenomenon, The Origin, and Three-Tier Remedies" width="100%"/>
 </p>
 
 ## Overview
 
-Alignment research has extensively studied **sycophancy**—models agreeing with false user claims. Yet everyday users of aligned language models frequently encounter an inverted failure mode: when given benign preferences, clean code, or revised drafts, assistants still pivot to *"However..."*, reframe points as *"It's not X—it's Y"*, and append unsolicited fault-finding caveats.
+Large language models are widely criticized for **sycophancy**—telling users what they want to hear. Yet everyday users of modern LLMs increasingly encounter the opposite frustration: hand a model clean code, a sound argument, or a fully revised draft, and it nods once before pivoting to *"However…"*, reframing the point as *"It's not X—it's Y"*, and appending unsolicited caveats.
 
-We formalize this pathology as **Performative Contrarianism** and provide an end-to-end open-source benchmark, diagnostic suite, and three-tier mitigation toolkit spanning:
+We show that this **Performative Contrarianism** is neither a user illusion nor innate to pretraining—it is manufactured during preference optimization by an **observer illusion** and a length-correlated reward trap (**Elaboration-by-Critique**). This repository releases our complete benchmark, diagnostic suite, and three-tier mitigation toolkit:
 
 1. **Phenomenon (`Studies 1A–1D`)**: 5,856 task evaluations (6,256 model responses) across 13 frontier models on our bilingual (EN+ZH) **`CONTRA-BENCH` v1.0** (580 prompts), a synthetic ACL peer-review stress test (1,116 reviews), and a 4-level bipolar certainty diagnostic.
 2. **Drivers & Internal Analysis (`Studies 2–4 & 5A`)**: Open-weight checkpoint stratigraphy (`Llama-2-7B Base/Chat`, 4-stage `OLMo-2-0425-1B: Base → SFT → DPO → RLVR`), open reward-model audits (`Skywork-Reward-V2-0.6B/1.7B` & 19-head `ArmoRM-Llama3-8B-v0.1`), observational human-corpus analyses (`HelpSteer2` $N=20{,}324$ vs. `WildChat-1M` $N=52{,}993$ via without-replacement 1-to-1 PSM), and residual-stream geometry across three architectures (`Llama-3-8B`, `Mistral-7B`, `Qwen2.5-3B`).
@@ -138,8 +138,8 @@ cd paper && tectonic main.tex   # or pdflatex + bibtex
 If you find this benchmark, analysis, or mitigation framework useful, please cite:
 
 ```bibtex
-@misc{contrariai2026performative,
-  title={``Yes, However...'': Diagnosing and Mitigating Performative Contrarianism in Aligned Language Models},
+@misc{contrariai2026reflex,
+  title={The Reflex to Correct: Why Language Models Cannot Let a Good Answer Stand},
   author={Anonymous Authors},
   year={2026},
   note={Preprint. Code and CONTRA-BENCH v1.0 publicly released.}

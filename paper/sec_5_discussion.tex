@@ -1,28 +1,37 @@
-\section{Discussion}
+\section{Discussion: Did We Really Solve It?}
 \label{sec:discussion}
 
-\paragraph{Performative Style vs.\ Epistemic Judgment.}
-When evaluators equate hedged critique with competence \citep{amabile1983brilliant} and RMs favor length-correlated elaboration \citep{singhal2024longway,dubois2024length}, models emit the \emph{rhetorical surface} of scrutiny even on clean or pre-revised inputs.
-The collapse from standard to permissive-pass clean reviews ($24\%\text{--}80\% \to 0\%\text{--}4\%$) indicates that default framing---not inability to recognize quality---drives much unsolicited nitpicking.
+Stepping back from our three tiers of mitigation, the honest answer is \emph{no---not yet}.
+Each intervention exposes the deeper structure of the problem rather than closing it.
+Permissive-Pass prompting works immediately on black-box APIs, yet collapses when moved from system instructions to user text (\texttt{C3}) and still leaves residual caveats.
+Orthogonal steering (\textsc{EPOS}) proves that fault-finding can be dialed down without retraining, yet pushing hard ($\alpha=1.2$) begins to erode factual misconception guards (\texttt{R5}), mapping an unavoidable \textbf{calibration frontier} between sycophancy and performative contrarianism.
+Length-normalized DPO shows that a small objective change flips training dynamics from worsening to healing on 66 disjoint pairs, yet scaling closure-aware preferences across frontier post-training remains open.
 
-\paragraph{Downstream Costs and Evaluation Blind Spots.}
-In AI peer review (Study~1C), listing eight additional weaknesses per revised-paper review risks burying critical defects beneath low-signal caveats.
-Across public corpora, \textsc{HelpSteer2} vs.\ \textsc{WildChat-1M} highlights a blind spot: static observer ratings reward coverage, whereas live chats show earlier single-turn termination after coda-pivots alongside mixed Turn-2 pushback and gratitude \citep{brown1987politeness,fiske2002stereotype}.
+\paragraph{From One ``However'' to an Institutional Pathology.}
+What began as an annoyance over a clean Slack message points to a much larger blind spot in how we build and judge AI.
+Today's preference pipelines are overwhelmingly graded by \textbf{observers}---crowdworkers comparing static side-by-side completions, benchmark rubrics rewarding exhaustive coverage, and reward models trained to predict those observer verdicts \citep{singhal2024longway,dubois2024length}.
+Human institutions already know what happens when detached observers judge who sounds smartest.
+In peer review, academic seminars, and corporate design reviews, observer-graded evaluation reliably breeds \emph{performative skepticism} \citep{amabile1983brilliant}: saying \emph{``this works as written''} feels lightweight and risky, whereas saying \emph{``promising, however here are three edge cases''} signals rigor at almost zero personal cost.
+Language models did not invent this habit out of thin air---they absorbed and perfected an institutional aesthetic of intelligence that rewards the \emph{performance} of critique over proportional judgment.
 
-\paragraph{Mitigation Complementarity and Trade-Offs.}
-Permissive-Pass prompting (Tier~1) works immediately on APIs but leaves residual critique and does not transfer to author checklists (\texttt{C3}).
-Latent steering (Tier~2) yields lower \texttt{R1--R4} cues than a sampled random direction at $\alpha=0.8$ with zero training, yet $\alpha=1.2$ trades off \texttt{R5} cues while \texttt{Gate-EPOS} preserves \texttt{R5} at softer suppression.
-Length-normalized DPO (Tier~3) cuts \texttt{R3\_Std} to 3/13 vs.\ 11/13 under unnormalized DPO on identical disjoint pairs, motivating closure-aware, length-debiased post-training.
+\paragraph{The Underappreciated Intelligence of Knowing When to Stop.}
+Returning to the user staring at clean code and replying with three exasperated emojis (Figure~\ref{fig:teaser}a), the lesson for human--AI alignment is unexpectedly human.
+Epistemic virtue has two halves.
+The first half---the one sycophancy research rightly championed---is the courage to push back when a premise is false.
+The second half, nearly invisible to single-turn static rubrics, is \textbf{the judgment and restraint to recognize when something is already good and let it stand}.
+As AI systems transition from one-shot answer engines into long-term collaborators in coding, writing, and science, alignment cannot only ask whether a model caught every conceivable caveat.
+It must begin measuring \emph{interactive closure}, \emph{proportional effort}, and \emph{interlocutor trust} \citep{brown1987politeness,fiske2002stereotype}---the social intelligence required not just to critique, but to know when to stop talking.
 
 \section{Related Work}
 \label{sec:related}
 
-Prior work studies single-turn propositional sycophancy \citep{perez2023discovering,sharma2024sycophancy}, social sycophancy \citep{cheng2025elephant}, and multi-turn conformity \citep{hong2025sycon}; we examine the complementary quadrant---unsolicited contrarian pushback on sound or pre-revised inputs---while auditing anti-sycophancy guards.
-Verbosity bias in RMs and DPO \citep{singhal2024longway,dubois2024length,park2024disentangling,lu2024sampo} motivates Study~3 and Tier~3.
-Extending residual steering and targeted alignment edits \citep{nostalgebraist2020logitlens,turner2023activation,zou2023repe,arditi2024refusal,chen2024pinpoint}, we evaluate dual-subspace steering against a norm-matched random direction and capability diagnostics across three architectures.
+Prior alignment studies focus on single-turn propositional sycophancy \citep{perez2023discovering,sharma2024sycophancy}, social sycophancy \citep{cheng2025elephant}, and multi-turn conformity \citep{hong2025sycon}; we investigate the complementary failure quadrant---reflexive contrarian pushback on sound or pre-revised inputs---while auditing misconception guards throughout.
+Research on length bias in reward modeling and DPO \citep{singhal2024longway,dubois2024length,park2024disentangling,lu2024sampo} informs our \emph{Elaboration-by-Critique} mechanism and Tier~3 ablation.
+Building on Logit Lens and activation/weight interventions \citep{nostalgebraist2020logitlens,turner2023activation,zou2023repe,arditi2024refusal,chen2024pinpoint}, we evaluate dual-subspace orthogonal steering against matched random controls and capability diagnostics across three architectures.
 
 \section{Conclusion}
 \label{sec:conclusion}
 
-We investigated \textbf{Performative Contrarianism} across 5,856 frontier evaluations, open checkpoints, RMs, and public corpora, documenting approval-licensing sensitivity, persistent peer-review weaknesses, a bipolar certainty gradient, divergent observer-vs.-interlocutor associations, and a length-associated RM preference alongside a large SFT-to-DPO jump in \texttt{OLMo-2-1B}.
-Across prompting, zero-training \textsc{EPOS} steering, and disjoint length-normalized DPO, we show gratuitous fault-finding can be reduced while mapping rigor and capability trade-offs: effective alignment requires both challenging false premises and the restraint to let a good answer stand.
+Across 5,856 frontier evaluations, public human corpora, reward models, and open training checkpoints, we documented \textbf{performative contrarianism}: a reflexive urge to qualify, reframe, and nitpick clean or revised inputs.
+Far from being an innate property of pretraining, this habit crystallizes during preference optimization as observer bias and reward-model length incentives turn critique into the easiest path to elaboration.
+Prompt permission, orthogonal steering, and length-normalized DPO show the reflex can be tamed---reminding us that genuine alignment requires both challenging false premises and the restraint to let a good answer stand.
