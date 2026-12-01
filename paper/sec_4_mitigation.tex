@@ -6,7 +6,7 @@ We evaluate all three progressively while monitoring misconception guards (\text
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.88\textwidth]{figures/fig4_nature_remedies.pdf}
+  \includegraphics[width=0.86\textwidth]{figures/fig4_nature_remedies.pdf}
   \caption{\textbf{Three-Tier Mitigation Across Framing, Representations, and Training.} \textbf{(a)~Tier 1 (Prompt Permission):} System-level \texttt{C2} preserves 100\% flawed-paper rejection (\texttt{V0}) while lifting revised-draft acceptance (\texttt{V2}) from 18.7\% to 82.7\% (where naive praise \texttt{C1} breaks \texttt{V0} screening and author checklists \texttt{C3} backfire). \textbf{(b)~Tier 2 (Orthogonal \textsc{EPOS}):} On prompt-disjoint held-out items across three architectures, \textsc{EPOS} outperforms a matched-norm random direction (\texttt{RandomDir}) at $\alpha=0.8$ on all 3 models. \textbf{(c)~Tier 3 (Disjoint DPO):} On 66 disjoint pairs in \texttt{OLMo-2-1B-DPO}, standard unnormalized DPO \emph{worsens} unseen \texttt{R3} nitpicking ($69.2\%\to 84.6\%$), whereas pure length-normalized DPO cuts it to 23.1\% (3/13) while keeping 10/10 \texttt{R5} guard cues.}
   \label{fig:remedies}
 \end{figure*}
