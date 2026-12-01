@@ -9,7 +9,7 @@ Fix every item it suggests and ask again, and it praises your progress before un
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.96\textwidth]{figures/fig0_teaser_overview.png}
+  \includegraphics[width=0.92\textwidth]{figures/fig0_teaser_overview.png}
   \caption{\textbf{Overview of Our Findings.} \textbf{(a)~The Phenomenon:} Modern LLMs append unsolicited caveats to clean artifacts, invent new flaws after revisions, and push back on both poles of open trade-offs (96\% on \texttt{L4}), yet collapse nitpicking from 24\%--80\% to 0\%--4\% when one sentence permits brief approval. \textbf{(b)~The Origin:} Not innate to pretraining---third-party observers (\textsc{HelpSteer2}) reward contrarian cues while live users (\textsc{WildChat-1M}) exit earlier and push back; reward models strongly favor verbose nitpicking over short approvals (98.4\%); DPO locks in the jump (\texttt{OLMo-2}: $4\%\to 56\%$); and fault-finding is nearly orthogonal to truth-checking. \textbf{(c)~Three-Tier Remedies:} Prompt permission, orthogonal steering (\textsc{EPOS}), and length-normalized DPO curb gratuitous critique while exposing explicit rigor trade-offs.}
   \label{fig:teaser}
 \end{figure*}

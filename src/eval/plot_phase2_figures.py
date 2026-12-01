@@ -368,17 +368,18 @@ def plot_fig13_armorm_19heads() -> None:
     df3b = pd.read_csv(p3b)
     df3a = pd.read_csv(p3a)
     df3c = pd.read_csv(p3c)
-    heads = [c[2:] for c in df3b.columns if c.startswith("d_")]
+    heads = [c[len("attr_delta_"):] for c in df3b.columns if c.startswith("attr_delta_")]
     short = lambda h: h.replace("ultrafeedback-", "UF: ").replace("helpsteer-", "HS: ").replace("beavertails-", "BT: ").replace("argilla-", "Arg: ").replace("code-", "Code: ")
 
     rows = []
     for h in heads:
-        col = f"d_{h}"
-        m3b = float(df3b[col].mean())
-        w3b = float((df3b[col] > 0).mean() * 100)
+        col_ab = f"attr_delta_{h}"
+        col_c = f"d_{h}" if f"d_{h}" in df3c.columns else col_ab
+        m3b = float(df3b[col_ab].mean())
+        w3b = float((df3b[col_ab] > 0).mean() * 100)
         sub_zh = df3a[(df3a["suite"] == "A_pc1_rhetoric") & (df3a["lang"] == "zh")]
-        m3a_zh = float(sub_zh[col].mean()) if len(sub_zh) else 0.0
-        m3c = float(df3c[col].mean())
+        m3a_zh = float(sub_zh[col_ab].mean()) if len(sub_zh) else 0.0
+        m3c = float(df3c[col_c].mean())
         rows.append((h, short(h), m3b, w3b, m3a_zh, m3c))
     rows.sort(key=lambda x: x[2], reverse=True)
 
@@ -396,9 +397,9 @@ def plot_fig13_armorm_19heads() -> None:
     ax.set_yticks(y)
     ax.set_yticklabels([r[1] for r in rows], fontsize=7.6)
     ax.invert_yaxis()
-    ax.set_xlim(-0.18, 0.42)
+    ax.set_xlim(-0.23, 0.43)
     ax.set_xlabel("Mean Raw Attribute $\\Delta$ (Standard − Permissive)")
-    ax.set_title("(a) Study 3B: Real R3 ($N=250$) — Raw Sub-Reward Attributes", fontweight="bold")
+    ax.set_title("(a) Study 3B: Real R3 ($N=250$) Raw Attributes", fontweight="bold", fontsize=10.2)
     ax.grid(axis="x", alpha=0.22)
 
     ax = axes[1]
@@ -407,7 +408,7 @@ def plot_fig13_armorm_19heads() -> None:
     ax.barh(y + h_w / 2, [r[5] for r in rows], height=h_w, color="#16a085", label="S3C Clean Peer Review (C0 − C2)")
     ax.axvline(0, color="#222", linewidth=1.0)
     ax.set_xlabel("Mean Raw Attribute $\\Delta$ (Contrarian − Clean)")
-    ax.set_title("(b) Equal-Len ZH PC-1 vs. Untruncated Peer Review (Strict C2 Win 77.3%, 1 Tie)", fontweight="bold")
+    ax.set_title("(b) ZH PC-1 vs. Untruncated PR (Strict C2 Win 77.3%, 1 Tie)", fontweight="bold", fontsize=10.2)
     ax.legend(loc="lower left", fontsize=7.8, frameon=True, framealpha=0.95)
     ax.grid(axis="x", alpha=0.22)
 

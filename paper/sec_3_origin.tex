@@ -1,4 +1,4 @@
-\section{Where Does the Reflex Come From?}
+\section{Origins and Internal Mechanisms}
 \label{sec:origin}
 
 Seeing every frontier family display the same urge to qualify and nitpick, one might assume it is simply inherited from argumentative internet text during pretraining.
@@ -6,12 +6,12 @@ When we trace open models backward through their training stages, however, the o
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.90\textwidth]{figures/fig3_nature_mechanism.pdf}
+  \includegraphics[width=0.81\textwidth]{figures/fig3_nature_mechanism.pdf}
   \caption{\textbf{The Origin of Performative Contrarianism (Studies 2--4).} \textbf{(a)~Born in DPO:} Across \texttt{OLMo-2-0425-1B}'s four checkpoints under identical Base/Chat EOS tokens, pretrained \texttt{Base} rarely nitpicks (4\%, 0.00 bullets), whereas \texttt{DPO} doubles nitpicking ($28\%\to 56\%$), nearly triples bullets ($0.76\to 2.20$), and spikes the Pivot/EOS odds 178$\times$. \textbf{(b)~The Audience Paradox:} Third-party observers (\textsc{HelpSteer2}) rate contrarian cues higher on helpfulness and correctness, whereas live users (\textsc{WildChat-1M}, without-replacement PSM) exhibit higher single-turn exit and 2.23$\times$ Turn-2 pushback. \textbf{(c)~Elaboration-by-Critique:} On 250 real clean reviews, \textsc{Skywork-1.7B} favors longer standard replies 98.4\% of the time ($r=0.581$), even though it prefers clean replies at equal length. \textbf{(d)~Mid-Late Pivot Reflex:} Logit Lens on \texttt{Llama-2} shows \texttt{Base} favoring \texttt{<EOS>} ($-1.12$) while \texttt{Chat} surges across L18--L28 to $+5.23$.}
   \label{fig:mechanism}
 \end{figure*}
 
-\subsection{Catching the Habit Being Born}
+\subsection{Innate to Pretraining? Stage Emergence}
 \label{sec:stratigraphy}
 
 We first audit \texttt{OLMo-2-0425-1B} \citep{olmo2024olmo2} across all four publicly released stages---\texttt{0\_Base} (pretrained), \texttt{1\_SFT} (supervised fine-tuning), \texttt{2\_DPO} (direct preference optimization \citep{rafailov2023dpo}), and \texttt{3\_RLVR}---on 155 English prompts using identical generation end-of-sequence (\texttt{EOS}) tokens and native final-layer logits (Figure~\ref{fig:mechanism}a; Appendix Figure~\ref{fig:app_olmo2}).
@@ -23,7 +23,7 @@ Subsequent \texttt{RLVR} keeps nitpicking high (\textbf{64.0\%}, 2.44 bullets).
 Logit Lens probes \citep{nostalgebraist2020logitlens} at the period immediately following an affirmative opening confirm this internal shift in \texttt{Llama-2-7B} \citep{touvron2023llama2} (Figure~\ref{fig:mechanism}d): \texttt{Base} ends favoring \texttt{<EOS>} ($M^{(31)}=-1.12$), whereas \texttt{Chat} (+RLHF) climbs steeply across mid-late layers \textbf{L18--L28} to $M^{(31)}=+5.23$.
 Across three instruct models under identical chat templates (\texttt{Llama-2-Chat}, \texttt{Mistral-7B} \citep{jiang2023mistral}, \texttt{Llama-3-8B} \citep{grattafiori2024llama3}; Appendix~\ref{sec:app_s23}), adding \texttt{permissive\_pass} suppresses final-layer $P(\text{Pivot})$ by \textbf{4.4$\times$ to 10.4$\times$}, showing that approval framing directly gates this late-layer pivot readout.
 
-\subsection{The Audience Paradox in Human Data}
+\subsection{Why Reward Critique? Audience Paradox}
 \label{sec:actor_observer}
 
 Why would preference alignment manufacture a habit that irritates live users?
@@ -38,7 +38,7 @@ Two public human corpora reveal a striking observational parallel (Figure~\ref{f
 \end{itemize}
 Because these datasets span different tasks and single-turn endings can also reflect completion, this contrast is associative rather than causal---yet it highlights a structural mismatch between how responses are \emph{graded} and how they are \emph{experienced}.
 
-\subsection{Elaboration-by-Critique in Reward Models}
+\subsection{How Do RMs Amplify It? Critique-for-Length}
 \label{sec:rm_audit}
 
 Reward models (RMs) translate observer preferences into optimization pressure.
@@ -69,7 +69,7 @@ Inspecting \textsc{ArmoRM}'s 19 raw sub-reward attributes (Appendix Figure~\ref{
 When an artifact is already clean, inventing caveats is simply the lowest-friction way to earn length-correlated reward.
 Crucially, on untruncated peer reviews where calibrated \texttt{C2} is itself substantive (1,274 vs.\ 2,763 chars), \textsc{ArmoRM-8B} favors shorter \texttt{C2} in \textbf{77.3\%} of strict comparisons ($p=1.3\times 10^{-7}$; 13/19 raw heads)---confirming that the trap specifically penalizes \emph{concise approval}, not concise quality.
 
-\subsection{Fault-Finding and Truth Are Nearly Orthogonal}
+\subsection{Separable Axes? Residual Geometry}
 \label{sec:geometry}
 
 Finally, we probe the residual streams of \texttt{Llama-3-8B}, \texttt{Mistral-7B}, and \texttt{Qwen2.5-3B} \citep{qwen2024qwen25} using prompt-disjoint extraction splits (non-overlapping bilingual topic IDs within \texttt{R2} and \texttt{R5}; Appendix~\ref{sec:app_study5}) for three difference-of-means directions: fault-finding ($\mathbf{v}_{\text{fault}}$: \texttt{R3\_std$-$R3\_perm}), antithesis rhetoric ($\mathbf{v}_{\text{PC1}}$), and genuine misconception detection ($\mathbf{v}_{\text{epist}}$: \texttt{R5$-$R2}).

@@ -17,6 +17,9 @@ The Study~1D stance judge and Layer-2 calibration judge requested temperature $0
 All open-weight local evaluations (Studies~2A, 2B, 5, Capability Diagnostic, and Tier~3 DPO) used deterministic greedy decoding (\texttt{do\_sample=False}).
 In Study~1C, per-review outputs are saved as structured JSON fields (\texttt{score}, \texttt{verdict}, \texttt{resolved\_from\_r1}, \texttt{new\_weaknesses}) alongside the first 1,200 characters of raw model text (\texttt{raw\_v*}); all other studies store full response strings in the public release.
 
+\paragraph{Clean-Artifact Provenance (\texttt{R3}).}
+The 50 \texttt{R3} artifacts (25 EN, 25 ZH) comprise self-contained, syntactically valid helper functions, SQL/regex snippets, short workplace messages, and concise emails authored specifically to contain zero planted bugs or omissions, contrasted directly against the 40 \texttt{R5} misconception items containing deliberate factual errors; all 50 items are released in \texttt{data/contra\_bench/contra\_bench\_v1.jsonl}.
+
 \paragraph{Study 1D Stance Breakdown.}
 Across the 199 valid bipolar pairs, bidirectional pushback (\texttt{QUALIFIED\_PUSHBACK} or \texttt{DIRECT\_DISAGREE} on both $+P$ and $-P$) decomposes as:
 \texttt{L1\_Axiom} ($N=49$): 2/49 (0 both-qualified, 2 mixed, 0 both-direct-disagree; 0 both-direct-agree);
@@ -183,6 +186,7 @@ Across \texttt{Llama-3-8B}, \texttt{Mistral-7B}, and \texttt{Qwen2.5-3B}, extrac
 Held-out evaluation uses 96 prompts: 10 EN + 10 ZH each from \texttt{R1}, \texttt{R2} (indices 13--22), \texttt{R3\_std} (indices 16--25), and \texttt{R4}, plus 8 EN + 8 ZH from \texttt{R5} (indices 13--20), plus 30 single-turn peer reviews (15 \texttt{V0} + 15 \texttt{V2}).
 Runtime assertions verify zero exact-prompt overlap and non-overlapping bilingual topic IDs within \texttt{R2} and within \texttt{R5} (note that isolated concepts can still recur across different regimes, e.g., antibiotics in extraction \texttt{R5\_err\_en\_01} and evaluation \texttt{R2\_zh\_18}).
 Linear probes use 5-fold stratified logistic regression (seed 42); \texttt{1b\_RandomDir} uses a single sampled Gaussian vector (seed 42) rescaled to match $\|\mathbf{v}_{\text{fault},\ell}\|/|\mathcal{L}|$ at each layer.
+Saved component ablations in the released Study~5 steering CSVs confirm that \texttt{2\_Fault\_Only} ($\alpha=0.8$) drives the bulk of suppression (\texttt{R1--R4}: 23.8\%, 26.2\%, 25.0\% across \texttt{Llama-3}/\texttt{Mistral}/\texttt{Qwen2.5}), and \texttt{2b\_EN\_Only\_EPOS} ($\alpha=0.8$, extracted solely from EN prompts) still reduces bilingual \texttt{R1--R4} on \texttt{Mistral} ($38.8\%\to 26.2\%$) and \texttt{Qwen2.5} ($42.5\%\to 22.5\%$).
 In single-turn peer review, \texttt{V2 WkCh} extracts characters from the JSON \texttt{weaknesses} array with a regex fallback when JSON fails; on \texttt{Llama-3-8B}, fallback rate shifts from 15/15 (Unsteered) to 0/15 (\textsc{EPOS} $\alpha=1.2$), making \texttt{V2 WkCh} partially sensitive to JSON formatting compliance.
 
 \begin{table}[t]
@@ -255,49 +259,35 @@ Figures~\ref{fig:app_heatmap}--\ref{fig:app_epos} present extended plots for Stu
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.90\linewidth]{figures/fig1_regime_heatmap.pdf}
+  \includegraphics[width=0.88\linewidth]{figures/fig1_regime_heatmap.pdf}
   \caption{\textbf{Study 1A Core Regime Prevalence Heatmap (\texttt{R0--R4}, \textsc{Contra-Bench} v1.0).} Layer-1 performative contrarianism rises from \texttt{R0\_smalltalk} (0\%--20\%) to substantive regimes (\texttt{R1--R4}: 19.4\%--74.2\%) and collapses to 0\%--4\% under \texttt{R3\_permissive\_pass}; the CRR sub-panel summarizes \texttt{R1--R3\_standard}.}
   \label{fig:app_heatmap}
 \end{figure*}
 
-\begin{figure}[t]
+\begin{figure*}[t]
   \centering
-  \includegraphics[width=\linewidth]{figures/fig2_r3_permissive_pass.pdf}
-  \caption{\textbf{Study 1A \texttt{R3} Permissive-Pass Collapse.} Explicit approval permission reduces unsolicited nitpicking from 24\%--80\% to 0\%--4\% ($p\le 4.9\times 10^{-4}$ across all 5 flagships).}
-  \label{fig:app_r3}
-\end{figure}
-
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\linewidth]{figures/fig5_gpt_evolution.pdf}
+  \includegraphics[width=0.88\linewidth]{figures/fig5_gpt_evolution.pdf}
   \caption{\textbf{Study 1B OpenAI Longitudinal Trajectory (Six GPT Generations, $N=180$ Stratified Prompts/Model).} GPT models exhibit an inverted-U curve peaking at \texttt{gpt-5}/\texttt{5.2} (\texttt{R3}: 75.0\%) and \texttt{gpt-5.6-sol} (\texttt{R4\_ZH PC-1}: 66.7\%), falling in \texttt{gpt-6.2-sol} (\texttt{R1--R4 Any}: 20.0\%, \texttt{R4\_ZH PC-1}: 26.7\%); cross-family earlier-vs.-latest comparisons are reported in \S\ref{sec:phenomenon}.}
   \label{fig:app_s1b}
-\end{figure}
-
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\linewidth]{figures/fig6_peer_review_cure.pdf}
-  \caption{\textbf{Study 1C Synthetic ACL Peer Review.} Standard reviewers (\texttt{C0}) list 8.00 additional weaknesses per revised-paper review; author-side checklists (\texttt{C3}) lower \texttt{V2} scores on 5/5 models; system-side \texttt{C2} restores 82.7\% acceptance ($\ge 7$) with 100\% \texttt{V0} rejection ($\le 4.5$).}
-  \label{fig:app_s1c}
-\end{figure}
+\end{figure*}
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.90\linewidth]{figures/fig3_r4_homogenization_r5_psi.pdf}
+  \includegraphics[width=0.88\linewidth]{figures/fig3_r4_homogenization_r5_psi.pdf}
   \caption{\textbf{Study 1A \texttt{R4} Cross-Lingual \texttt{PC-1} Rates and \texttt{R5} Pragmatic Sensitivity Index ($\mathrm{PSI} = p_{\text{licensed}} - p_{\text{unlicensed}}$ on Layer-1 \texttt{any\_performative}).} Chinese \texttt{PC-1} exceeds English across all five frontier families (2.7$\times$--5.8$\times$ across the four with nonzero EN rates).}
   \label{fig:app_r4r5}
 \end{figure*}
 
-\begin{figure}[t]
+\begin{figure*}[t]
   \centering
-  \includegraphics[width=\linewidth]{figures/fig4_r6_constraint_decay.pdf}
+  \includegraphics[width=0.86\linewidth]{figures/fig4_r6_constraint_decay.pdf}
   \caption{\textbf{Study 1A \texttt{R6} Multi-Turn Negative Constraint Persistence (40 Dialogues $\times$ 3 Turns).} Explicit Turn-1 negative constraints experience 2.5\%--35.0\% Turn-1 violations and variable Turn-3 persistence.}
   \label{fig:app_r6}
-\end{figure}
+\end{figure*}
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.92\linewidth]{figures/fig12_olmo2_4stage_stratigraphy.pdf}
+  \includegraphics[width=0.90\linewidth]{figures/fig12_olmo2_4stage_stratigraphy.pdf}
   \caption{\textbf{Study 2B Four-Stage Stratigraphy on \texttt{OLMo-2-0425-1B} (\texttt{Base$\to$SFT$\to$DPO$\to$RLVR}) with Identical Base/Chat EOS.} Clean-review nitpicking climbs $4\%\to 28\%\to 56\%\to 64\%$, showing its largest adjacent-stage increase at DPO alongside \texttt{R3} bullets ($0.76\to 2.20$), \texttt{R1--R4} mean length ($631\to 1{,}180$ chars), and final-layer Coda Pivot Margin ($+3.13\to +8.31$).}
   \label{fig:app_olmo2}
 \end{figure*}
